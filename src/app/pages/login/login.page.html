@@ -1,0 +1,133 @@
+<ion-content class="auth-page">
+
+  <!-- Poster wall (4 columns, 2 up / 2 down) -->
+  <div class="bg" aria-hidden="true">
+    <div class="col">
+      <div class="strip">
+        <div class="poster" *ngFor="let p of posters"></div>
+        <!-- duplicate for seamless loop -->
+        <div class="poster" *ngFor="let p of posters"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="strip">
+        <div class="poster" *ngFor="let p of posters"></div>
+        <div class="poster" *ngFor="let p of posters"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="strip">
+        <div class="poster" *ngFor="let p of posters"></div>
+        <div class="poster" *ngFor="let p of posters"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="strip">
+        <div class="poster" *ngFor="let p of posters"></div>
+        <div class="poster" *ngFor="let p of posters"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark veil -->
+  <div class="veil" aria-hidden="true"></div>
+
+  <!-- Floating chips -->
+  <div class="chip chip-match" aria-hidden="true">
+    <div style="position:relative;width:36px;height:36px;flex-shrink:0">
+      <svg class="ring" viewBox="0 0 36 36">
+        <circle class="track" cx="18" cy="18" r="15"/>
+        <circle class="prog"  cx="18" cy="18" r="15"/>
+      </svg>
+      <div class="ring-label">92%</div>
+    </div>
+    <div>
+      <div style="font-size:.7rem;opacity:.7;font-weight:500">Match trouvé</div>
+      <div style="font-size:.85rem">Interstellar</div>
+    </div>
+  </div>
+
+  <div class="chip chip-playlist" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+      <line x1="8" y1="18" x2="21" y2="18"/>
+      <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+      <line x1="3" y1="18" x2="3.01" y2="18"/>
+    </svg>
+    <div>
+      <div style="font-size:.7rem;opacity:.7;font-weight:500">Ma playlist</div>
+      <div style="font-size:.85rem">24 films favoris</div>
+    </div>
+  </div>
+
+  <!-- Foreground -->
+  <div class="wrap">
+
+    <!-- Logo SVG -->
+    <svg class="logo" width="62" height="62" viewBox="0 0 62 62" aria-label="CinéMatch">
+      <defs>
+        <linearGradient id="lg-logo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff3b5c"/>
+          <stop offset="100%" stop-color="#ff7a3b"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="58" height="58" rx="16" fill="url(#lg-logo)"/>
+      <polygon points="24,18 24,44 44,31" fill="white" opacity=".95"/>
+    </svg>
+
+    <h1 class="title">
+      Ciné<span class="gradient-word">Match</span>
+    </h1>
+    <p class="tagline">Vos films, vos goûts, votre communauté.</p>
+
+    <!-- Glass card -->
+    <div class="card" role="main">
+
+      <div class="field">
+        <label for="login-email">Adresse e-mail</label>
+        <input
+          id="login-email"
+          type="email"
+          placeholder="vous@exemple.com"
+          autocomplete="email"
+          [(ngModel)]="email"
+        />
+      </div>
+
+      <div class="field">
+        <label for="login-password">Mot de passe</label>
+        <input
+          id="login-password"
+          type="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+        />
+      </div>
+
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      <ion-button
+        class="cta"
+        expand="block"
+        (click)="submit()"
+        [disabled]="loading || !email || !password"
+      >
+        @if (loading) {
+          <ion-spinner name="dots"></ion-spinner>
+        } @else {
+          Se connecter
+        }
+      </ion-button>
+
+      <p class="alt">
+        Pas encore de compte ?&nbsp;
+        <a routerLink="/register">Créer un compte</a>
+      </p>
+
+    </div>
+  </div>
+
+</ion-content>
