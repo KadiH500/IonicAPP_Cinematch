@@ -1,0 +1,385 @@
+// ============================================================
+//  CinéMatch — shared auth styles
+//  Tweak these variables to re-theme the whole auth flow:
+// ============================================================
+@use 'sass:color';
+@use 'sass:list';
+$bg-dark  : #0b0b14;      // 1. main background
+$red      : #ff3b5c;      // 2. accent red
+$orange   : #ff7a3b;      // 3. accent orange
+$gold     : #f5c518;      // 4. focus / highlight gold
+$text     : #f0f0f0;      // body text
+$muted    : rgba(240,240,240,.55);
+$card-bg  : rgba(255,255,255,.07);
+$card-border: rgba(255,255,255,.13);
+$blur     : 18px;
+
+// 5. animation speed multiplier (1 = default, 2 = twice as fast, etc.)
+$anim-speed: 1;
+
+// poster-wall settings (tweak columns in HTML; card size below)
+$poster-w : 110px;        // poster card width
+$poster-h : 160px;        // poster card height
+$poster-gap: 10px;
+$poster-radius: 10px;
+
+// ─── Reset for the page ────────────────────────────────────
+ion-content.auth-page {
+  --background: #{$bg-dark};
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+// ─── Keyframes ─────────────────────────────────────────────
+@keyframes scroll-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes scroll-down {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(.6); }
+  70%  { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+@keyframes ring-spin {
+  from { stroke-dashoffset: 220; }
+  to   { stroke-dashoffset: 20; }
+}
+
+// ─── Poster wall ───────────────────────────────────────────
+.bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: $poster-gap;
+  overflow: hidden;
+  pointer-events: none;
+  rotate: -4deg;
+  scale: 1.12;        // compensate rotation bleed
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: $poster-gap;
+  flex-shrink: 0;
+  width: $poster-w;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  gap: $poster-gap;
+
+  .col:nth-child(odd)  & { animation: scroll-up   calc(28s / $anim-speed) linear infinite; }
+  .col:nth-child(even) & { animation: scroll-down  calc(34s / $anim-speed) linear infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip { animation: none !important; }
+}
+
+// Poster card — gradient placeholders, no copyrighted images
+.poster {
+  width: $poster-w;
+  height: $poster-h;
+  border-radius: $poster-radius;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  opacity: .72;
+
+  // fake title lines
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,.25);
+    box-shadow: 0 -14px 0 6px rgba(255,255,255,.12);
+  }
+
+  // 10 unique gradients cycled with nth-child (no deprecated nth() needed)
+  &:nth-child(10n+1)  { background: linear-gradient(160deg, #1a1a2e, #16213e, #0f3460); }
+  &:nth-child(10n+2)  { background: linear-gradient(160deg, #2d1b69, #11998e, #38ef7d); }
+  &:nth-child(10n+3)  { background: linear-gradient(160deg, #360033, #0b8793, #48c6ef); }
+  &:nth-child(10n+4)  { background: linear-gradient(160deg, #fc466b, #3f5efb, #0b0b14); }
+  &:nth-child(10n+5)  { background: linear-gradient(160deg, #1c1c1c, #c94b4b, #4b134f); }
+  &:nth-child(10n+6)  { background: linear-gradient(160deg, #0f0c29, #302b63, #24243e); }
+  &:nth-child(10n+7)  { background: linear-gradient(160deg, #4a1942, #c94b4b, #f7971e); }
+  &:nth-child(10n+8)  { background: linear-gradient(160deg, #0b0b14, #2b5876, #4e4376); }
+  &:nth-child(10n+9)  { background: linear-gradient(160deg, #1f4037, #99f2c8, #2b5876); }
+  &:nth-child(10n+10) { background: linear-gradient(160deg, #232526, #414345, #c94b4b); }
+}
+
+// ─── Dark veil ─────────────────────────────────────────────
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      #{$bg-dark}ee 0%,
+      #{$bg-dark}88 30%,
+      #{$bg-dark}88 70%,
+      #{$bg-dark}ee 100%);
+  pointer-events: none;
+}
+
+// ─── Wrap (foreground layout) ───────────────────────────────
+.wrap {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(env(safe-area-inset-top), 32px) 20px
+           max(env(safe-area-inset-bottom), 32px);
+  box-sizing: border-box;
+}
+
+// ─── Logo ───────────────────────────────────────────────────
+.logo {
+  animation: pop-in calc(.55s / $anim-speed) cubic-bezier(.34,1.56,.64,1) both;
+  filter: drop-shadow(0 0 18px #{$red}80);
+  margin-bottom: 18px;
+}
+
+// ─── Title / tagline ────────────────────────────────────────
+.title {
+  font-size: clamp(1.9rem, 7vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: $text;
+  margin: 0 0 6px;
+  animation: fade-up calc(.5s / $anim-speed) .15s both;
+  line-height: 1.1;
+
+  .gradient-word {
+    background: linear-gradient(90deg, $red, $gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px #{$red}66);
+  }
+}
+
+.tagline {
+  font-size: .9rem;
+  color: $muted;
+  margin: 0 0 28px;
+  animation: fade-up calc(.5s / $anim-speed) .25s both;
+}
+
+// ─── Floating app-preview chips ─────────────────────────────
+.chip {
+  position: absolute;
+  background: $card-bg;
+  border: 1px solid $card-border;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border-radius: 16px;
+  padding: 10px 16px;
+  color: $text;
+  font-size: .78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.35);
+  animation: fade-up calc(.6s / $anim-speed) .6s both,
+             bob calc(4s / $anim-speed) 1.2s ease-in-out infinite;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 11;
+
+  &.chip-match {
+    top: clamp(70px, 14vh, 130px);
+    right: clamp(10px, 5vw, 60px);
+    animation-delay: .6s, 1.2s;
+  }
+  &.chip-playlist {
+    bottom: clamp(160px, 22vh, 220px);
+    left: clamp(10px, 5vw, 60px);
+    animation-delay: .75s, 1.5s;
+    animation: fade-up calc(.6s / $anim-speed) .75s both,
+               bob calc(5s / $anim-speed) 1.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+// SVG progress ring inside the match chip
+.ring {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  circle.track { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 4; }
+  circle.prog  {
+    fill: none;
+    stroke: $gold;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 220;
+    stroke-dashoffset: 20;
+    animation: ring-spin calc(1.4s / $anim-speed) .8s cubic-bezier(.4,0,.2,1) both;
+    transform-origin: center;
+    transform: rotate(-90deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    circle.prog { animation: none; }
+  }
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .56rem;
+  font-weight: 800;
+  color: $gold;
+}
+
+// ─── Main glass card ────────────────────────────────────────
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: $card-bg;
+  border: 1px solid $card-border;
+  border-radius: 24px;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  box-shadow: 0 20px 60px rgba(0,0,0,.55),
+              0 0 0 1px rgba(255,255,255,.04) inset;
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fade-up calc(.55s / $anim-speed) .35s both;
+
+  @media (max-width: 400px) {
+    padding: 24px 16px 20px;
+  }
+}
+
+// ─── Inputs ─────────────────────────────────────────────────
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: .78rem;
+    font-weight: 600;
+    color: $muted;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    transition: color .2s;
+  }
+
+  input {
+    background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    color: $text;
+    font-size: 1rem;
+    padding: 13px 16px;
+    width: 100%;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    caret-color: $gold;
+
+    &::placeholder { color: rgba(240,240,240,.3); }
+
+    &:focus {
+      border-color: $gold;
+      box-shadow: 0 0 0 3px #{$gold}22;
+    }
+  }
+
+  &:focus-within label { color: $gold; }
+}
+
+// ─── Error ──────────────────────────────────────────────────
+.error {
+  background: rgba($red, .15);
+  border: 1px solid rgba($red, .3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: color.adjust($red, $lightness: 15%);
+  font-size: .85rem;
+  font-weight: 500;
+  animation: shake calc(.45s / $anim-speed) cubic-bezier(.36,.07,.19,.97) both;
+  line-height: 1.4;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+// ─── CTA button ─────────────────────────────────────────────
+.cta {
+  --background: linear-gradient(135deg, #{$red}, #{$orange});
+  --background-hover: linear-gradient(135deg, #{color.adjust($red, $lightness: 6%)}, #{color.adjust($orange, $lightness: 6%)});
+  --color: #fff;
+  --border-radius: 14px;
+  --box-shadow: 0 6px 20px #{$red}55;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .03em;
+  margin: 0;
+  transition: transform .12s, box-shadow .12s;
+
+  &:active { transform: scale(.97); --box-shadow: 0 2px 8px #{$red}44; }
+
+  ion-spinner { --color: #fff; }
+}
+
+// ─── Alt link ───────────────────────────────────────────────
+.alt {
+  text-align: center;
+  font-size: .88rem;
+  color: $muted;
+  margin: 0;
+
+  a {
+    color: $gold;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+}
