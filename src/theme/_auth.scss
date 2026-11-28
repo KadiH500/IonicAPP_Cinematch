@@ -1,29 +1,35 @@
 // ============================================================
-//  CinéMatch — shared auth styles
-//  Tweak these variables to re-theme the whole auth flow:
+//  CinéMatch — styles partagés des pages d'authentification
+//  Modifiez ces variables pour changer tout le thème :
 // ============================================================
 @use 'sass:color';
-@use 'sass:list';
-$bg-dark  : #0b0b14;      // 1. main background
-$red      : #ff3b5c;      // 2. accent red
-$orange   : #ff7a3b;      // 3. accent orange
-$gold     : #f5c518;      // 4. focus / highlight gold
-$text     : #f0f0f0;      // body text
-$muted    : rgba(240,240,240,.55);
-$card-bg  : rgba(255,255,255,.07);
-$card-border: rgba(255,255,255,.13);
-$blur     : 18px;
+@use 'sass:math';
 
-// 5. animation speed multiplier (1 = default, 2 = twice as fast, etc.)
+$bg-dark : #0b0b14; // 1. fond principal
+$red : #ff3b5c; // 2. rouge d'accent
+$orange : #ff7a3b; // 3. orange d'accent
+$gold : #f5c518; // 4. or (focus / mise en valeur)
+$text : #f0f0f0;
+$muted : rgba(240, 240, 240, .55);
+$card-bg : rgba(255, 255, 255, .07);
+$card-border: rgba(255, 255, 255, .13);
+$blur : 18px;
+
+// 5. multiplicateur de vitesse (1 = normal, 2 = deux fois plus vite)
 $anim-speed: 1;
 
-// poster-wall settings (tweak columns in HTML; card size below)
-$poster-w : 110px;        // poster card width
-$poster-h : 160px;        // poster card height
-$poster-gap: 10px;
-$poster-radius: 10px;
+// Divise une durée par le multiplicateur de vitesse
+@function t($s) {
+  @return math.div($s, $anim-speed);
+}
 
-// ─── Reset for the page ────────────────────────────────────
+// Mur d'affiches
+$poster-w : 130px;
+$poster-h : 190px;
+$poster-gap: 16px;
+$poster-radius: 14px;
+
+// ─── Page ──────────────────────────────────────────────────
 ion-content.auth-page {
   --background: #{$bg-dark};
   --padding-start: 0;
@@ -33,147 +39,227 @@ ion-content.auth-page {
 }
 
 // ─── Keyframes ─────────────────────────────────────────────
-@keyframes scroll-up {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-50%); }
-}
-@keyframes scroll-down {
-  from { transform: translateY(-50%); }
-  to   { transform: translateY(0); }
-}
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes pop-in {
-  0%   { opacity: 0; transform: scale(.6); }
-  70%  { transform: scale(1.08); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-8px); }
-}
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%       { transform: translateX(-8px); }
-  40%       { transform: translateX(8px); }
-  60%       { transform: translateX(-5px); }
-  80%       { transform: translateX(5px); }
-}
-@keyframes ring-spin {
-  from { stroke-dashoffset: 220; }
-  to   { stroke-dashoffset: 20; }
+@keyframes slide {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
 }
 
-// ─── Poster wall ───────────────────────────────────────────
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(.6);
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-8px);
+  }
+
+  40% {
+    transform: translateX(8px);
+  }
+
+  60% {
+    transform: translateX(-5px);
+  }
+
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes ring-spin {
+  from {
+    stroke-dashoffset: 220;
+  }
+
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes shine {
+
+  0%,
+  60% {
+    transform: translateX(-60%);
+  }
+
+  100% {
+    transform: translateX(60%);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: .7;
+  }
+}
+
+// ─── Décor : mur d'affiches ────────────────────────────────
 .bg {
   position: absolute;
   inset: 0;
-  display: flex;
-  gap: $poster-gap;
   overflow: hidden;
   pointer-events: none;
-  rotate: -4deg;
-  scale: 1.12;        // compensate rotation bleed
+}
+
+.posters {
+  position: absolute;
+  inset: -25%;
+  display: flex;
+  justify-content: center;
+  gap: $poster-gap;
+  transform: translate(var(--px, 0), var(--py, 0)) rotate(-12deg) scale(1.05);
+  transition: transform .4s ease-out;
+  opacity: .6;
 }
 
 .col {
-  display: flex;
-  flex-direction: column;
-  gap: $poster-gap;
-  flex-shrink: 0;
   width: $poster-w;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  &.far {
+    opacity: .45;
+    filter: blur(1.5px);
+  }
 }
 
 .strip {
   display: flex;
   flex-direction: column;
   gap: $poster-gap;
+  animation: slide var(--speed, 60s) linear infinite;
 
-  .col:nth-child(odd)  & { animation: scroll-up   calc(28s / $anim-speed) linear infinite; }
-  .col:nth-child(even) & { animation: scroll-down  calc(34s / $anim-speed) linear infinite; }
+  .col.rev & {
+    animation-direction: reverse;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .strip { animation: none !important; }
-}
-
-// Poster card — gradient placeholders, no copyrighted images
 .poster {
-  width: $poster-w;
+  position: relative;
+  width: 100%;
   height: $poster-h;
   border-radius: $poster-radius;
   flex-shrink: 0;
-  position: relative;
   overflow: hidden;
-  opacity: .72;
+  background:
+    radial-gradient(circle at 30% 20%, hsl(var(--h) 90% 70% / .55), transparent 55%),
+    linear-gradient(160deg, hsl(var(--h) 80% 50%), hsl(calc(var(--h) + 50) 70% 16%));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .08);
 
-  // fake title lines
-  &::after {
+  // reflet diagonal
+  &::before {
     content: '';
     position: absolute;
-    bottom: 12px;
-    left: 10px;
-    right: 10px;
-    height: 8px;
-    border-radius: 4px;
-    background: rgba(255,255,255,.25);
-    box-shadow: 0 -14px 0 6px rgba(255,255,255,.12);
+    inset: -50%;
+    background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, .22) 50%, transparent 58%);
+    animation: shine 7s ease-in-out infinite;
   }
 
-  // 10 unique gradients cycled with nth-child (no deprecated nth() needed)
-  &:nth-child(10n+1)  { background: linear-gradient(160deg, #1a1a2e, #16213e, #0f3460); }
-  &:nth-child(10n+2)  { background: linear-gradient(160deg, #2d1b69, #11998e, #38ef7d); }
-  &:nth-child(10n+3)  { background: linear-gradient(160deg, #360033, #0b8793, #48c6ef); }
-  &:nth-child(10n+4)  { background: linear-gradient(160deg, #fc466b, #3f5efb, #0b0b14); }
-  &:nth-child(10n+5)  { background: linear-gradient(160deg, #1c1c1c, #c94b4b, #4b134f); }
-  &:nth-child(10n+6)  { background: linear-gradient(160deg, #0f0c29, #302b63, #24243e); }
-  &:nth-child(10n+7)  { background: linear-gradient(160deg, #4a1942, #c94b4b, #f7971e); }
-  &:nth-child(10n+8)  { background: linear-gradient(160deg, #0b0b14, #2b5876, #4e4376); }
-  &:nth-child(10n+9)  { background: linear-gradient(160deg, #1f4037, #99f2c8, #2b5876); }
-  &:nth-child(10n+10) { background: linear-gradient(160deg, #232526, #414345, #c94b4b); }
+  // titre factice + note
+  &::after {
+    content: var(--r) ' ★';
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    width: 70%;
+    padding-top: 18px;
+    border-top: 7px solid rgba(255, 255, 255, .85);
+    font-size: 11px;
+    font-weight: 700;
+    color: $gold;
+  }
 }
 
-// ─── Background video clip ─────────────────────────────────
-// Inserted between the poster wall and the dark veil.
-// opacity 0 → 0.55 when the browser fires loadeddata (.on class).
-// The poster wall is always visible underneath as a fallback.
-.clip {
+// halo qui pulse derrière la carte
+.glow {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-  pointer-events: none;
-  z-index: 1; // above poster wall, below .veil
-
-  &.on {
-    opacity: 0.55;
-  }
+  top: 50%;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($red, .35), rgba($gold, .12) 45%, transparent 70%);
+  filter: blur(40px);
+  animation: pulse 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clip { display: none; } // show only the static poster wall
+
+  .strip,
+  .glow,
+  .poster::before {
+    animation: none !important;
+  }
+
+  .posters {
+    transform: rotate(-12deg);
+  }
 }
 
-// ─── Dark veil ─────────────────────────────────────────────
+// ─── Voile sombre ──────────────────────────────────────────
 .veil {
   position: absolute;
   inset: 0;
-  z-index: 2; // above .clip (z-index:1), below .wrap (z-index:10)
-  background:
-    linear-gradient(to bottom,
-      #{$bg-dark}ee 0%,
-      #{$bg-dark}88 30%,
-      #{$bg-dark}88 70%,
-      #{$bg-dark}ee 100%);
+  z-index: 2;
+  background: linear-gradient(to bottom,
+    #{$bg-dark}ee 0%,
+    #{$bg-dark}88 30%,
+    #{$bg-dark}88 70%,
+    #{$bg-dark}ee 100%);
   pointer-events: none;
 }
 
-// ─── Wrap (foreground layout) ───────────────────────────────
+// ─── Premier plan ──────────────────────────────────────────
 .wrap {
   position: relative;
   z-index: 10;
@@ -182,26 +268,25 @@ ion-content.auth-page {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: max(env(safe-area-inset-top), 32px) 20px
-           max(env(safe-area-inset-bottom), 32px);
+  padding: max(env(safe-area-inset-top), 32px) 20px max(env(safe-area-inset-bottom), 32px);
   box-sizing: border-box;
 }
 
-// ─── Logo ───────────────────────────────────────────────────
+// ─── Logo ──────────────────────────────────────────────────
 .logo {
-  animation: pop-in calc(.55s / $anim-speed) cubic-bezier(.34,1.56,.64,1) both;
+  animation: pop-in t(.55s) cubic-bezier(.34, 1.56, .64, 1) both;
   filter: drop-shadow(0 0 18px #{$red}80);
   margin-bottom: 18px;
 }
 
-// ─── Title / tagline ────────────────────────────────────────
+// ─── Titre / slogan ────────────────────────────────────────
 .title {
   font-size: clamp(1.9rem, 7vw, 2.8rem);
   font-weight: 800;
   letter-spacing: -1px;
   color: $text;
   margin: 0 0 6px;
-  animation: fade-up calc(.5s / $anim-speed) .15s both;
+  animation: fade-up t(.5s) .15s both;
   line-height: 1.1;
 
   .gradient-word {
@@ -217,10 +302,10 @@ ion-content.auth-page {
   font-size: .9rem;
   color: $muted;
   margin: 0 0 28px;
-  animation: fade-up calc(.5s / $anim-speed) .25s both;
+  animation: fade-up t(.5s) .25s both;
 }
 
-// ─── Floating app-preview chips ─────────────────────────────
+// ─── Puces flottantes ──────────────────────────────────────
 .chip {
   position: absolute;
   background: $card-bg;
@@ -235,9 +320,7 @@ ion-content.auth-page {
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 8px 32px rgba(0,0,0,.35);
-  animation: fade-up calc(.6s / $anim-speed) .6s both,
-             bob calc(4s / $anim-speed) 1.2s ease-in-out infinite;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .35);
   white-space: nowrap;
   pointer-events: none;
   z-index: 11;
@@ -245,14 +328,15 @@ ion-content.auth-page {
   &.chip-match {
     top: clamp(70px, 14vh, 130px);
     right: clamp(10px, 5vw, 60px);
-    animation-delay: .6s, 1.2s;
+    animation: fade-up t(.6s) .6s both,
+      bob t(4s) 1.2s ease-in-out infinite;
   }
+
   &.chip-playlist {
     bottom: clamp(160px, 22vh, 220px);
     left: clamp(10px, 5vw, 60px);
-    animation-delay: .75s, 1.5s;
-    animation: fade-up calc(.6s / $anim-speed) .75s both,
-               bob calc(5s / $anim-speed) 1.5s ease-in-out infinite;
+    animation: fade-up t(.6s) .75s both,
+      bob t(5s) 1.5s ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -260,27 +344,34 @@ ion-content.auth-page {
   }
 }
 
-// SVG progress ring inside the match chip
+// Anneau de progression
 .ring {
   width: 36px;
   height: 36px;
   flex-shrink: 0;
 
-  circle.track { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 4; }
-  circle.prog  {
+  circle.track {
+    fill: none;
+    stroke: rgba(255, 255, 255, .12);
+    stroke-width: 4;
+  }
+
+  circle.prog {
     fill: none;
     stroke: $gold;
     stroke-width: 4;
     stroke-linecap: round;
     stroke-dasharray: 220;
     stroke-dashoffset: 20;
-    animation: ring-spin calc(1.4s / $anim-speed) .8s cubic-bezier(.4,0,.2,1) both;
+    animation: ring-spin t(1.4s) .8s cubic-bezier(.4, 0, .2, 1) both;
     transform-origin: center;
     transform: rotate(-90deg);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    circle.prog { animation: none; }
+    circle.prog {
+      animation: none;
+    }
   }
 }
 
@@ -295,7 +386,7 @@ ion-content.auth-page {
   color: $gold;
 }
 
-// ─── Main glass card ────────────────────────────────────────
+// ─── Carte en verre dépoli ─────────────────────────────────
 .card {
   width: 100%;
   max-width: 400px;
@@ -304,20 +395,20 @@ ion-content.auth-page {
   border-radius: 24px;
   backdrop-filter: blur($blur);
   -webkit-backdrop-filter: blur($blur);
-  box-shadow: 0 20px 60px rgba(0,0,0,.55),
-              0 0 0 1px rgba(255,255,255,.04) inset;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .55),
+    0 0 0 1px rgba(255, 255, 255, .04) inset;
   padding: 32px 28px 28px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  animation: fade-up calc(.55s / $anim-speed) .35s both;
+  animation: fade-up t(.55s) .35s both;
 
   @media (max-width: 400px) {
     padding: 24px 16px 20px;
   }
 }
 
-// ─── Inputs ─────────────────────────────────────────────────
+// ─── Champs ────────────────────────────────────────────────
 .field {
   display: flex;
   flex-direction: column;
@@ -333,8 +424,8 @@ ion-content.auth-page {
   }
 
   input {
-    background: rgba(255,255,255,.06);
-    border: 1.5px solid rgba(255,255,255,.14);
+    background: rgba(255, 255, 255, .06);
+    border: 1.5px solid rgba(255, 255, 255, .14);
     border-radius: 12px;
     color: $text;
     font-size: 1rem;
@@ -345,7 +436,9 @@ ion-content.auth-page {
     transition: border-color .2s, box-shadow .2s;
     caret-color: $gold;
 
-    &::placeholder { color: rgba(240,240,240,.3); }
+    &::placeholder {
+      color: rgba(240, 240, 240, .3);
+    }
 
     &:focus {
       border-color: $gold;
@@ -353,10 +446,12 @@ ion-content.auth-page {
     }
   }
 
-  &:focus-within label { color: $gold; }
+  &:focus-within label {
+    color: $gold;
+  }
 }
 
-// ─── Error ──────────────────────────────────────────────────
+// ─── Erreur ────────────────────────────────────────────────
 .error {
   background: rgba($red, .15);
   border: 1px solid rgba($red, .3);
@@ -365,7 +460,7 @@ ion-content.auth-page {
   color: color.adjust($red, $lightness: 15%);
   font-size: .85rem;
   font-weight: 500;
-  animation: shake calc(.45s / $anim-speed) cubic-bezier(.36,.07,.19,.97) both;
+  animation: shake t(.45s) cubic-bezier(.36, .07, .19, .97) both;
   line-height: 1.4;
 
   @media (prefers-reduced-motion: reduce) {
@@ -373,7 +468,7 @@ ion-content.auth-page {
   }
 }
 
-// ─── CTA button ─────────────────────────────────────────────
+// ─── Bouton principal ──────────────────────────────────────
 .cta {
   --background: linear-gradient(135deg, #{$red}, #{$orange});
   --background-hover: linear-gradient(135deg, #{color.adjust($red, $lightness: 6%)}, #{color.adjust($orange, $lightness: 6%)});
@@ -388,12 +483,17 @@ ion-content.auth-page {
   margin: 0;
   transition: transform .12s, box-shadow .12s;
 
-  &:active { transform: scale(.97); --box-shadow: 0 2px 8px #{$red}44; }
+  &:active {
+    transform: scale(.97);
+    --box-shadow: 0 2px 8px #{$red}44;
+  }
 
-  ion-spinner { --color: #fff; }
+  ion-spinner {
+    --color: #fff;
+  }
 }
 
-// ─── Alt link ───────────────────────────────────────────────
+// ─── Lien secondaire ───────────────────────────────────────
 .alt {
   text-align: center;
   font-size: .88rem;
@@ -405,6 +505,8 @@ ion-content.auth-page {
     font-weight: 600;
     text-decoration: none;
 
-    &:hover { text-decoration: underline; }
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
