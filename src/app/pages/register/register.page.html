@@ -1,0 +1,94 @@
+<ion-content class="auth-page" (mousemove)="onMove($event)">
+
+  <div class="bg" aria-hidden="true">
+    <div class="posters">
+      @for (c of cols; track c) {
+        <div class="col"
+             [style.--speed]="speeds[c] + 's'"
+             [class.rev]="c % 2 === 1"
+             [class.far]="c === 0 || c === 4">
+          <div class="strip">
+            @for (h of posters; track $index) {
+              <div class="poster"
+                   [style.--h]="h"
+                   [style.--r]="'\'' + ratings[$index % ratings.length] + '\''"></div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    <div class="glow"></div>
+  </div>
+
+  <div class="veil" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <svg class="logo" width="62" height="62" viewBox="0 0 62 62" aria-label="CinéMatch">
+      <defs>
+        <linearGradient id="lg-logo-reg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff3b5c"/>
+          <stop offset="100%" stop-color="#ff7a3b"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="58" height="58" rx="16" fill="url(#lg-logo-reg)"/>
+      <polygon points="24,18 24,44 44,31" fill="white" opacity=".95"/>
+    </svg>
+
+    <h1 class="title">Rejoignez <span class="gradient-word">CinéMatch</span></h1>
+    <p class="tagline">Créez votre profil et trouvez vos âmes cinéphiles.</p>
+
+    <form class="card" (ngSubmit)="submit()">
+
+      <div class="row">
+        <div class="field">
+          <label for="reg-prenom">Prénom</label>
+          <input id="reg-prenom" name="prenom" type="text" autocomplete="given-name"
+                 placeholder="Sara" [(ngModel)]="prenom" />
+        </div>
+        <div class="field">
+          <label for="reg-nom">Nom</label>
+          <input id="reg-nom" name="nom" type="text" autocomplete="family-name"
+                 placeholder="Benali" [(ngModel)]="nom" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reg-age">Âge</label>
+        <input id="reg-age" name="age" type="number" min="13" max="120"
+               inputmode="numeric" placeholder="25" [(ngModel)]="age" />
+      </div>
+
+      <div class="field">
+        <label for="reg-email">Adresse e-mail</label>
+        <input id="reg-email" name="email" type="email" autocomplete="email"
+               placeholder="vous@exemple.com" [(ngModel)]="email" />
+      </div>
+
+      <div class="field">
+        <label for="reg-password">Mot de passe</label>
+        <input id="reg-password" name="password" type="password" autocomplete="new-password"
+               placeholder="6 caractères minimum" [(ngModel)]="password" />
+      </div>
+
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      <ion-button class="cta" type="submit" expand="block" [disabled]="loading || !valid">
+        @if (loading) {
+          <ion-spinner name="dots"></ion-spinner>
+        } @else {
+          Créer mon compte
+        }
+      </ion-button>
+
+      <p class="alt">
+        Déjà inscrit ?&nbsp;
+        <a routerLink="/login">Se connecter</a>
+      </p>
+
+    </form>
+  </div>
+
+</ion-content>
