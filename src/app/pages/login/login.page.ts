@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { NgFor } from '@angular/common';
@@ -14,10 +14,11 @@ import { AuthService } from '../../core/services/auth.service';
   standalone: true,
   imports: [FormsModule, RouterLink, NgFor, IonContent, IonButton, IonSpinner],
 })
-export class LoginPage {
+export class LoginPage implements AfterViewInit {
   private auth = inject(AuthService);
   private router = inject(Router);
 
+  // ── Auth logic (unchanged) ──────────────────────────────
   email = '';
   password = '';
   error = '';
@@ -37,5 +38,50 @@ export class LoginPage {
     } finally {
       this.loading = false;
     }
+  }
+
+  // ── Background video logic ──────────────────────────────
+  @ViewChild('clip') private clipRef!: ElementRef<HTMLVideoElement>;
+
+  /** Paths to the background clips (assets/clips/). Edit to add/remove clips. */
+  private readonly clips: string[] = [
+    'assets/clips/clip1.mp4',
+    'assets/clips/clip2.mp4',
+    'assets/clips/clip3.mp4',
+    'assets/clips/clip4.mp4',
+  ];
+
+  /** Currently playing clip src. */
+  current = this.clips[Math.floor(Math.random() * this.clips.length)];
+
+  /** True once the video first loaded — triggers the CSS fade-in. */
+  clipReady = false;
+
+  /** Index of the last clip played, to avoid consecutive repetition. */
+  private lastIndex = this.clips.indexOf(this.current);
+
+  /** Picks the next clip (never the same as the previous one). */
+  next(): void {
+    this.clipReady = false;
+    let idx: number;
+    do {
+      idx = Math.floor(Math.random() * this.clips.length);
+    } while (idx === this.lastIndex && this.clips.length > 1);
+    this.lastIndex = idx;
+    this.current = this.clips[idx];
+  }
+
+  /**
+   * AfterViewInit: enforce muted + autoplay to bypass browser autoplay policies.
+   * (The muted attribute alone is sometimes ignored when set via Angular binding.)
+   */
+  ngAfterViewInit(): void {
+    const vid = this.clipRef?.nativeElement;
+    if (!vid) return;
+    vid.muted = true;
+    vid.play().catch(() => {
+      // Autoplay blocked (rare on mobile with muted): clip stays invisible,
+      // the poster-wall fallback remains visible.
+    });
   }
 }

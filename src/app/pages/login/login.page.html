@@ -1,14 +1,9 @@
 <ion-content class="auth-page">
 
-  <!-- Poster wall (4 columns, 2 up / 2 down) -->
+  <!-- Background layer: poster wall + background video + dark veil -->
   <div class="bg" aria-hidden="true">
-    <div class="col">
-      <div class="strip">
-        <div class="poster" *ngFor="let p of posters"></div>
-        <!-- duplicate for seamless loop -->
-        <div class="poster" *ngFor="let p of posters"></div>
-      </div>
-    </div>
+
+    <!-- Poster wall (stays visible as fallback while video loads) -->
     <div class="col">
       <div class="strip">
         <div class="poster" *ngFor="let p of posters"></div>
@@ -27,9 +22,31 @@
         <div class="poster" *ngFor="let p of posters"></div>
       </div>
     </div>
+    <div class="col">
+      <div class="strip">
+        <div class="poster" *ngFor="let p of posters"></div>
+        <div class="poster" *ngFor="let p of posters"></div>
+      </div>
+    </div>
+
+    <!-- Background video clip (fades in over the poster wall once loaded) -->
+    <video
+      #clip
+      class="clip"
+      [class.on]="clipReady"
+      [src]="current"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+      (loadeddata)="clipReady = true"
+      (ended)="next()"
+      (error)="next()"
+    ></video>
+
   </div>
 
-  <!-- Dark veil -->
+  <!-- Dark veil (stays on top of video for WCAG AA readability) -->
   <div class="veil" aria-hidden="true"></div>
 
   <!-- Floating chips -->
