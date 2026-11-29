@@ -40,106 +40,51 @@ ion-content.auth-page {
 
 // ─── Keyframes ─────────────────────────────────────────────
 @keyframes slide {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-50%);
-  }
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
 }
 
 @keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pop-in {
-  0% {
-    opacity: 0;
-    transform: scale(.6);
-  }
-
-  70% {
-    transform: scale(1.08);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+  0% { opacity: 0; transform: scale(.6); }
+  70% { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes bob {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes shake {
-
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  20% {
-    transform: translateX(-8px);
-  }
-
-  40% {
-    transform: translateX(8px);
-  }
-
-  60% {
-    transform: translateX(-5px);
-  }
-
-  80% {
-    transform: translateX(5px);
-  }
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
 }
 
 @keyframes ring-spin {
-  from {
-    stroke-dashoffset: 220;
-  }
-
-  to {
-    stroke-dashoffset: 20;
-  }
+  from { stroke-dashoffset: 220; }
+  to { stroke-dashoffset: 20; }
 }
 
 @keyframes shine {
-
-  0%,
-  60% {
-    transform: translateX(-60%);
-  }
-
-  100% {
-    transform: translateX(60%);
-  }
+  0%, 60% { transform: translateX(-60%); }
+  100% { transform: translateX(60%); }
 }
 
 @keyframes pulse {
-  50% {
-    transform: translate(-50%, -50%) scale(1.15);
-    opacity: .7;
-  }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: .7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
 // ─── Décor : mur d'affiches ────────────────────────────────
@@ -234,7 +179,6 @@ ion-content.auth-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .strip,
   .glow,
   .poster::before {
@@ -272,214 +216,153 @@ ion-content.auth-page {
   box-sizing: border-box;
 }
 
-// ─── Logo ──────────────────────────────────────────────────
-.logo {
-  animation: pop-in t(.55s) cubic-bezier(.34, 1.56, .64, 1) both;
-  filter: drop-shadow(0 0 18px #{$red}80);
-  margin-bottom: 18px;
+// ─── Logo claquette animée (boucle) ────────────────────────
+$loop: 8s; // durée d'un cycle complet
+
+@keyframes loop-clapper {
+  0% { transform: translateY(-80px); opacity: 0; }
+  8% { transform: translateY(6px); opacity: 1; }
+  12% { transform: translateY(0); }
+  90% { transform: translateY(0); opacity: 1; }
+  98%, 100% { transform: translateY(-60px); opacity: 0; }
 }
 
-// ─── Logo claquette animée ─────────────────────────────────
-@keyframes clap-in {
-  0% {
-    transform: rotate(-42deg);
-  }
-  75% {
-    transform: rotate(0deg);
-  }
-  88% {
-    transform: rotate(-3deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
+@keyframes loop-arm {
+  0%, 20% { transform: rotate(-42deg); }
+  26% { transform: rotate(0); }
+  90% { transform: rotate(0); }
+  94%, 100% { transform: rotate(-42deg); }
 }
 
-@keyframes clap {
-  0%, 88%, 100% {
-    transform: rotate(0deg);
-  }
-  92% {
-    transform: rotate(-40deg);
-  }
-  96% {
-    transform: rotate(0deg);
-  }
-  98% {
-    transform: rotate(-3deg);
-  }
+@keyframes loop-flash {
+  0%, 25% { opacity: 0; transform: scale(.6); }
+  28% { opacity: .9; }
+  40%, 100% { opacity: 0; transform: scale(1.5); }
 }
 
-@keyframes flash-once {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
-  }
-  35% {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scale(1.1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.4);
-  }
+@keyframes loop-word {
+  0%, 28% { clip-path: inset(0 100% 0 0); transform: translateX(-40px); opacity: 0; }
+  46% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+  86% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
+  94%, 100% { clip-path: inset(0 100% 0 0); transform: translateX(-40px); opacity: 0; }
 }
 
-@keyframes flash {
-  0%, 94%, 100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.4);
-  }
-  96% {
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(1.15);
-  }
-  98.5% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.4);
-  }
-}
-
-@keyframes reveal {
-  0% {
-    clip-path: inset(0 100% 0 0);
-    letter-spacing: -2px;
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    clip-path: inset(0 0 0 0);
-    letter-spacing: -0.5px;
-    opacity: 1;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
-@keyframes grow-line {
-  0% {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0.85;
-  }
+@keyframes loop-line {
+  0%, 44% { transform: scaleX(0); }
+  56% { transform: scaleX(1); }
+  86% { transform: scaleX(1); }
+  94%, 100% { transform: scaleX(0); }
 }
 
 .brand {
-  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-bottom: 6px;
-}
+  gap: 14px;
+  margin-bottom: 12px;
 
-.flash {
-  position: absolute;
-  top: 32px;
-  left: 50%;
-  width: 170px;
-  height: 170px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba($gold, 0.9) 0%, rgba($orange, 0.5) 35%, transparent 70%);
-  filter: blur(14px);
-  pointer-events: none;
-  opacity: 0;
-  z-index: 0;
-  animation:
-    flash-once t(0.55s) t(0.42s) ease-out both,
-    flash t(7s) t(6s) ease-out infinite;
-}
-
-.clapper {
-  position: relative;
-  z-index: 1;
-  overflow: visible;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba($red, 0.35));
-  animation: pop-in t(0.55s) cubic-bezier(0.34, 1.56, 0.64, 1) both;
-
-  .arm {
-    transform-box: fill-box;
-    transform-origin: 0% 100%;
-    animation:
-      clap-in t(0.55s) cubic-bezier(0.2, 0.8, 0.3, 1) both,
-      clap t(7s) t(6s) ease-in-out infinite;
+  .mark {
+    position: relative;
+    z-index: 2; // la claquette reste devant le mot qui en sort
+    flex-shrink: 0;
   }
-}
 
-.brand-title {
-  margin: 12px 0 0;
-  font-size: clamp(2rem, 7vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  line-height: 1.1;
-  text-align: center;
-  color: $text;
+  .flash {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba($gold, .6), transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+    animation: loop-flash $loop ease-out infinite;
+  }
 
-  .word {
-    display: inline-block;
-    animation: reveal t(0.8s) t(0.65s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  .clapper {
+    display: block;
+    width: clamp(58px, 17vw, 76px);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 8px 20px rgba($red, .45));
+    animation: loop-clapper $loop cubic-bezier(.3, 1.2, .5, 1) infinite;
+
+    .arm {
+      transform-box: fill-box;
+      transform-origin: 0% 100%;
+      animation: loop-arm $loop cubic-bezier(.5, 0, .2, 1) infinite;
+    }
+  }
+
+  .brand-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: $text;
+
+    .word {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+      padding: 2px 4px 10px 0;
+      animation: loop-word $loop cubic-bezier(.2, .8, .2, 1) infinite;
+
+      // ligne dorée sous le mot
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, $gold, transparent);
+        transform-origin: left;
+        animation: loop-line $loop ease-out infinite;
+      }
+    }
 
     b {
       font-weight: 800;
-      background: linear-gradient(90deg, $red 0%, $orange 35%, $gold 65%, $orange 85%, $red 100%);
+      background: linear-gradient(90deg, $red, $orange, $gold, $orange, $red);
       background-size: 200% 100%;
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: shimmer t(4s) t(1.2s) linear infinite;
-      filter: drop-shadow(0 0 10px rgba($red, 0.45));
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
     }
   }
-}
 
-.brand-line {
-  width: 120px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, $gold, $orange, transparent);
-  border-radius: 2px;
-  margin: 8px auto 0;
-  transform-origin: center;
-  animation: grow-line t(0.6s) t(1.35s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  .brand-line {
+    display: none; // ancienne ligne, remplacée par .word::after
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clapper,
-  .clapper .arm,
-  .flash,
-  .brand-title .word,
-  .brand-title b,
-  .brand-line {
+  .brand .flash {
+    display: none;
+  }
+
+  .brand .clapper,
+  .brand .clapper .arm,
+  .brand .brand-title .word,
+  .brand .brand-title .word::after,
+  .brand .brand-title b {
     animation: none !important;
   }
 
-  .clapper .arm {
-    transform: rotate(0deg) !important;
+  .brand .brand-title .word {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
   }
 
-  .brand-title .word {
-    clip-path: none !important;
-    opacity: 1 !important;
-  }
-
-  .brand-line {
-    transform: scaleX(1) !important;
-    opacity: 0.85 !important;
+  .brand .brand-title .word::after {
+    transform: none;
   }
 }
 
