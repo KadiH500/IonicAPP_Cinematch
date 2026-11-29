@@ -1,44 +1,460 @@
-.profile {
-    display: flex;
-    flex-direction: column;
+$bg-dark: #0b0b14;
+$red: #ff3b5c;
+$orange: #ff7a3b;
+$gold: #f5c518;
+$text: #f0f0f0;
+$muted: rgba(240, 240, 240, 0.55);
+$card-bg: rgba(255, 255, 255, 0.06);
+$card-border: rgba(255, 255, 255, 0.1);
+
+.profile-content {
+  --background: #{$bg-dark};
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.profile-wrap {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: max(env(safe-area-inset-top), 32px);
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+// ─── Halo lumineux ─────────────────────────────────────────
+.halo {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($red, 0.35) 0%, rgba($orange, 0.12) 45%, transparent 70%);
+  filter: blur(36px);
+  pointer-events: none;
+  animation: pulse-halo 4s ease-in-out infinite alternate;
+}
+
+// ─── Héros Profil ──────────────────────────────────────────
+.hero-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+  width: 100%;
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.avatar-box {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, $gold, $red, $orange, $gold);
+  animation: spin 7s linear infinite;
+}
+
+.avatar-in {
+  position: absolute;
+  inset: 3.5px;
+  border-radius: 50%;
+  background: #141422;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.user-name {
+  margin: 0 0 4px;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: $text;
+  letter-spacing: -0.02em;
+
+  .gradient-name {
+    background: linear-gradient(90deg, $orange, $red, $gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.user-email {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: $muted;
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba($gold, 0.15);
+  border: 1px solid rgba($gold, 0.4);
+  color: $gold;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+// ─── Grille des Statistiques ───────────────────────────────
+.stats-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+  animation: fade-up 0.55s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stat-card {
+  background: $card-bg;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid $card-border;
+  border-radius: 20px;
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  .stat-val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: $text;
+    line-height: 1.1;
+  }
+
+  .stat-lbl {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: $muted;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+}
+
+// ─── Panneau d'informations ────────────────────────────────
+.info-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: $card-bg;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid $card-border;
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  margin-bottom: 24px;
+  box-sizing: border-box;
+  animation: fade-up 0.55s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 0.88rem;
+
+  .info-lbl {
+    color: $muted;
+    font-weight: 500;
+  }
+
+  .info-val {
+    color: $text;
+    font-weight: 600;
+  }
+
+  .status-val {
+    display: inline-flex;
     align-items: center;
-    text-align: center;
-    padding: 24px 0;
+    gap: 7px;
 
-    h2 {
-        margin: 12px 0 4px;
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4757;
+
+      &.active {
+        background: #2ed573;
+        box-shadow: 0 0 8px #2ed573;
+      }
     }
+  }
 
-    .meta {
-        margin: 2px 0;
-        color: var(--ion-color-medium);
-    }
+  .role-val {
+    color: $gold;
+  }
 }
 
-.photo {
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #f5c518;
+.info-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #ff3b5c, #ff7a3b);
-    color: #fff;
-    font-size: 2rem;
-    font-weight: 700;
+// ─── Bouton de déconnexion ─────────────────────────────────
+.logout-btn {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba($red, 0.08);
+  border: 1.5px solid rgba($red, 0.45);
+  color: #ff6b81;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba($red, 0.15);
+  animation: fade-up 0.55s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, $red, $orange);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 22px rgba($red, 0.45);
+    transform: translateY(-2px);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
 
-.badge {
-    margin-top: 8px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: #f5c518;
-    color: #000;
-    font-size: 0.8rem;
-    font-weight: 700;
+// ─── Squelettes de chargement ──────────────────────────────
+.sk-avatar {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+  animation: shimmer-sk 1.5s infinite;
+}
+
+.sk-line {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: shimmer-sk 1.5s infinite;
+
+  &.sk-name {
+    width: 180px;
+    height: 24px;
+    margin-bottom: 8px;
+  }
+
+  &.sk-email {
+    width: 220px;
+    height: 16px;
+  }
+}
+
+.sk-card {
+  height: 80px;
+  animation: shimmer-sk 1.5s infinite;
+}
+
+.sk-info {
+  height: 140px;
+}
+
+// ─── Keyframes ─────────────────────────────────────────────
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-halo {
+  0% {
+    transform: translateX(-50%) scale(0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes shimmer-sk {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+// ─── Accessibilité (mouvements réduits) ─────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .hero-section,
+  .stats-grid,
+  .info-card,
+  .logout-btn,
+  .halo,
+  .avatar-ring {
+    animation: none !important;
+  }
+
+  .halo {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.6;
+  }
+}
+
+
+.sk-line {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: shimmer-sk 1.5s infinite;
+
+  &.sk-name {
+    width: 180px;
+    height: 24px;
+    margin-bottom: 8px;
+  }
+
+  &.sk-email {
+    width: 220px;
+    height: 16px;
+  }
+}
+
+.sk-card {
+  height: 80px;
+  animation: shimmer-sk 1.5s infinite;
+}
+
+.sk-info {
+  height: 140px;
+}
+
+// ─── Keyframes ─────────────────────────────────────────────
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-halo {
+  0% {
+    transform: translateX(-50%) scale(0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes shimmer-sk {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+// ─── Accessibilité (mouvements réduits) ─────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .hero-section,
+  .stats-grid,
+  .info-card,
+  .logout-btn,
+  .halo,
+  .avatar-ring {
+    animation: none !important;
+  }
+
+  .halo {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.6;
+  }
 }
