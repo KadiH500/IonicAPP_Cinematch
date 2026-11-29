@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { IonContent, IonButton, IonSpinner } from '@ionic/angular';
 import { AuthService } from '../../core/services/auth.service';
+import { CameraService } from '../../core/services/camera.service';
 
 @Component({
   selector: 'app-register',
@@ -14,12 +15,14 @@ import { AuthService } from '../../core/services/auth.service';
 export class RegisterPage {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private camera = inject(CameraService);
 
   prenom = '';
   nom = '';
   age: number | null = null;
   email = '';
   password = '';
+  photo = '';
   error = '';
   loading = false;
 
@@ -39,6 +42,14 @@ export class RegisterPage {
     );
   }
 
+  async takePhoto() {
+    try {
+      this.photo = await this.camera.takePhoto();
+    } catch {
+      // l'utilisateur a annulé : on ne fait rien
+    }
+  }
+
   async submit() {
     if (!this.valid) return;
     this.error = '';
@@ -50,6 +61,7 @@ export class RegisterPage {
         age: this.age as number,
         email: this.email.trim(),
         password: this.password,
+        photo: this.photo,
       });
       await this.router.navigateByUrl('/tabs/tab1');
     } catch (e) {
