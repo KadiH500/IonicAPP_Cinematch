@@ -9,7 +9,7 @@ export class CameraService {
             quality: 70,
             allowEditing: false,
             resultType: CameraResultType.DataUrl,
-            source: CameraSource.Camera,
+            source: CameraSource.Prompt,
             width: 400,
         });
         return this.compress(photo.dataUrl ?? '');
