@@ -45,8 +45,12 @@ export class RegisterPage {
   async takePhoto() {
     try {
       this.photo = await this.camera.takePhoto();
-    } catch {
-      // l'utilisateur a annulé : on ne fait rien
+    } catch (e: any) {
+      console.error('Caméra :', e);
+      const msg = e?.message ?? String(e);
+      if (!msg.includes('User cancelled photos app')) {
+        this.error = `Erreur caméra : ${msg}`;
+      }
     }
   }
 
