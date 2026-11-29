@@ -24,46 +24,17 @@
 
   <div class="wrap">
 
-    <!-- Logo : claquette animée en boucle -->
+    <!-- Logo : monogramme C -->
     <div class="brand">
-      <div class="mark">
-        <div class="flash" aria-hidden="true"></div>
-
-        <svg class="clapper" viewBox="0 0 120 100" aria-hidden="true">
-          <defs>
-            <pattern id="clap-stripes-reg" width="22" height="16" patternUnits="userSpaceOnUse"
-                     patternTransform="skewX(-28)">
-              <rect width="11" height="16" fill="#f5f5f7"/>
-              <rect x="11" width="11" height="16" fill="#ff3b5c"/>
-            </pattern>
-            <linearGradient id="clap-body-reg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2a2a3e"/>
-              <stop offset="1" stop-color="#12121e"/>
-            </linearGradient>
-            <linearGradient id="clap-gold-reg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f5c518"/>
-              <stop offset="1" stop-color="#ff7a3b"/>
-            </linearGradient>
-          </defs>
-
-          <rect x="10" y="40" width="100" height="52" rx="8"
-                fill="url(#clap-body-reg)" stroke="url(#clap-gold-reg)" stroke-width="2"/>
-          <rect x="10" y="40" width="100" height="14" rx="3" fill="url(#clap-stripes-reg)"
-                stroke="#0b0b14" stroke-width="1.5"/>
-          <rect x="22" y="64" width="44" height="4" rx="2" fill="rgba(255,255,255,.55)"/>
-          <rect x="22" y="73" width="66" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
-          <rect x="22" y="81" width="52" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
-          <circle cx="94" cy="70" r="11" fill="url(#clap-gold-reg)"/>
-          <polygon points="91,64 91,76 101,70" fill="#0b0b14"/>
-
-          <g class="arm">
-            <rect x="10" y="24" width="100" height="14" rx="3" fill="url(#clap-stripes-reg)"
-                  stroke="#0b0b14" stroke-width="1.5"/>
-          </g>
-          <circle cx="14" cy="39" r="3.5" fill="#f5c518"/>
-        </svg>
-      </div>
-
+      <svg class="mono" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="mono-g-reg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff3b5c"/>
+            <stop offset="100%" stop-color="#ff7a3b"/>
+          </linearGradient>
+        </defs>
+        <path d="M76 24 A38 38 0 1 0 76 76" fill="none" stroke="url(#mono-g-reg)" stroke-width="18" stroke-linecap="round"/>
+      </svg>
       <h1 class="brand-title"><span class="word">Ciné<b>Match</b></span></h1>
     </div>
 

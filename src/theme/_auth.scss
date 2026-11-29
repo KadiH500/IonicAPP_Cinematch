@@ -216,153 +216,85 @@ ion-content.auth-page {
   box-sizing: border-box;
 }
 
-// ─── Logo claquette animée (boucle) ────────────────────────
-$loop: 8s; // durée d'un cycle complet
-
-@keyframes loop-clapper {
-  0% { transform: translateY(-80px); opacity: 0; }
-  8% { transform: translateY(6px); opacity: 1; }
-  12% { transform: translateY(0); }
-  90% { transform: translateY(0); opacity: 1; }
-  98%, 100% { transform: translateY(-60px); opacity: 0; }
+// ─── Logo monogramme ───────────────────────────────────────
+@keyframes mono-in {
+  0% {
+    transform: scale(0.6) rotate(-15deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
 }
 
-@keyframes loop-arm {
-  0%, 20% { transform: rotate(-42deg); }
-  26% { transform: rotate(0); }
-  90% { transform: rotate(0); }
-  94%, 100% { transform: rotate(-42deg); }
-}
-
-@keyframes loop-flash {
-  0%, 25% { opacity: 0; transform: scale(.6); }
-  28% { opacity: .9; }
-  40%, 100% { opacity: 0; transform: scale(1.5); }
-}
-
-@keyframes loop-word {
-  0%, 28% { clip-path: inset(0 100% 0 0); transform: translateX(-40px); opacity: 0; }
-  46% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
-  86% { clip-path: inset(0 0 0 0); transform: translateX(0); opacity: 1; }
-  94%, 100% { clip-path: inset(0 100% 0 0); transform: translateX(-40px); opacity: 0; }
-}
-
-@keyframes loop-line {
-  0%, 44% { transform: scaleX(0); }
-  56% { transform: scaleX(1); }
-  86% { transform: scaleX(1); }
-  94%, 100% { transform: scaleX(0); }
+@keyframes word-in {
+  0% {
+    transform: translateX(-14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 .brand {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 8px;
 
-  .mark {
-    position: relative;
-    z-index: 2; // la claquette reste devant le mot qui en sort
-    flex-shrink: 0;
-  }
-
-  .flash {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 150px;
-    height: 150px;
-    margin: -75px 0 0 -75px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba($gold, .6), transparent 65%);
-    opacity: 0;
-    pointer-events: none;
-    animation: loop-flash $loop ease-out infinite;
-  }
-
-  .clapper {
-    display: block;
-    width: clamp(58px, 17vw, 76px);
+  .mono {
+    width: clamp(46px, 13vw, 58px);
     height: auto;
+    display: block;
     overflow: visible;
-    filter: drop-shadow(0 8px 20px rgba($red, .45));
-    animation: loop-clapper $loop cubic-bezier(.3, 1.2, .5, 1) infinite;
-
-    .arm {
-      transform-box: fill-box;
-      transform-origin: 0% 100%;
-      animation: loop-arm $loop cubic-bezier(.5, 0, .2, 1) infinite;
-    }
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 16px rgba($red, 0.55));
+    animation: mono-in t(0.7s) cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .brand-title {
-    position: relative;
-    z-index: 1;
     margin: 0;
-    font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+    font-size: clamp(1.8rem, 7.5vw, 2.6rem);
     font-weight: 800;
     line-height: 1.1;
     color: $text;
 
     .word {
-      position: relative;
       display: inline-block;
       white-space: nowrap;
-      padding: 2px 4px 10px 0;
-      animation: loop-word $loop cubic-bezier(.2, .8, .2, 1) infinite;
+      animation: word-in t(0.8s) t(0.2s) cubic-bezier(0.16, 1, 0.3, 1) both;
 
-      // ligne dorée sous le mot
-      &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, $gold, transparent);
-        transform-origin: left;
-        animation: loop-line $loop ease-out infinite;
+      b {
+        font-weight: 800;
+        background: linear-gradient(90deg, $red, $orange, $gold, $orange, $red);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 4s linear infinite;
       }
     }
-
-    b {
-      font-weight: 800;
-      background: linear-gradient(90deg, $red, $orange, $gold, $orange, $red);
-      background-size: 200% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 4s linear infinite;
-    }
-  }
-
-  .brand-line {
-    display: none; // ancienne ligne, remplacée par .word::after
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand .flash {
-    display: none;
-  }
-
-  .brand .clapper,
-  .brand .clapper .arm,
+  .brand .mono,
   .brand .brand-title .word,
-  .brand .brand-title .word::after,
   .brand .brand-title b {
     animation: none !important;
   }
 
   .brand .brand-title .word {
-    clip-path: none;
+    transform: none;
     opacity: 1;
-    transform: none;
-  }
-
-  .brand .brand-title .word::after {
-    transform: none;
   }
 }
 
