@@ -7,9 +7,13 @@ import {
   PreloadAllModules,
 } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
 
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
+
+// Active la caméra dans le navigateur (webcam) ; sur mobile, Capacitor utilise l'appareil natif
+defineCustomElements(window);
 
 bootstrapApplication(AppComponent, {
   providers: [
