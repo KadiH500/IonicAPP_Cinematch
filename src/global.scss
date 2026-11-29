@@ -35,3 +35,13 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+html body {
+  --ion-background-color: #0b0b14;
+  --ion-background-color-rgb: 11, 11, 20;
+  --ion-text-color: #f0f0f0;
+  --ion-text-color-rgb: 240, 240, 240;
+  --ion-toolbar-background: #0b0b14;
+  --ion-item-background: #14141f;
+  --ion-font-family: 'Segoe UI', system-ui, sans-serif;
+}
