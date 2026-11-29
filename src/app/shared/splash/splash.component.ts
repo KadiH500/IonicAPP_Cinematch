@@ -58,7 +58,7 @@ import { Component, EventEmitter, Output, OnInit, OnDestroy } from '@angular/cor
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      pointer-events: all;
+      pointer-events: none;
       animation: overlay-fade 0.5s 2.8s ease-out forwards;
     }
 

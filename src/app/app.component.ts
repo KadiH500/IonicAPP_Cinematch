@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { SplashComponent } from './shared/splash/splash.component';
 
@@ -8,18 +8,18 @@ import { SplashComponent } from './shared/splash/splash.component';
   imports: [IonApp, IonRouterOutlet, SplashComponent],
 })
 export class AppComponent implements OnInit {
-  showSplash = false;
+  showSplash = signal(false);
 
   ngOnInit() {
     try {
-      this.showSplash = !sessionStorage.getItem('splash');
+      this.showSplash.set(!sessionStorage.getItem('splash'));
     } catch {
-      this.showSplash = false;
+      this.showSplash.set(false);
     }
   }
 
   closeSplash() {
-    this.showSplash = false;
+    this.showSplash.set(false);
     try {
       sessionStorage.setItem('splash', '1');
     } catch {

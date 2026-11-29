@@ -1,6 +1,6 @@
 <ion-app>
   <ion-router-outlet></ion-router-outlet>
-  @if (showSplash) {
+  @if (showSplash()) {
     <app-splash (done)="closeSplash()"></app-splash>
   }
 </ion-app>
