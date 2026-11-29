@@ -135,3 +135,63 @@
     animation: none !important;
   }
 }
+
+
+.avatar-btn:hover .avatar-in svg {
+  transform: scale(1.1);
+  color: auth.$gold;
+}
+
+.avatar-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, auth.$red, auth.$orange);
+  border: 2.5px solid #12121e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+.avatar-btn:hover .avatar-badge {
+  transform: scale(1.12);
+}
+
+.avatar-hint {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: auth.$muted;
+  text-align: center;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(auth.$gold, 0.35)) drop-shadow(0 0 16px rgba(auth.$red, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(auth.$gold, 0.65)) drop-shadow(0 0 28px rgba(auth.$red, 0.45));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-ring,
+  .avatar-btn:not(.has-photo) .avatar-ring {
+    animation: none !important;
+  }
+}

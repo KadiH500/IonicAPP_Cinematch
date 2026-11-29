@@ -24,47 +24,47 @@
 
   <div class="wrap">
 
-    <!-- Logo claquette animée -->
+    <!-- Logo : claquette animée en boucle -->
     <div class="brand">
-      <div class="flash" aria-hidden="true"></div>
-      <svg class="clapper" viewBox="0 0 72 64" width="72" height="64" aria-hidden="true">
-        <defs>
-          <linearGradient id="clap-border-reg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f5c518"/>
-            <stop offset="100%" stop-color="#ff7a3b"/>
-          </linearGradient>
-          <linearGradient id="clap-gold-reg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f5c518"/>
-            <stop offset="100%" stop-color="#ff7a3b"/>
-          </linearGradient>
-          <pattern id="clap-stripes-reg" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="5" height="10" fill="#ffffff"/>
-            <rect x="5" width="5" height="10" fill="#ff3b5c"/>
-          </pattern>
-        </defs>
+      <div class="mark">
+        <div class="flash" aria-hidden="true"></div>
 
-        <rect x="6" y="24" width="60" height="36" rx="5" fill="#12121e" stroke="url(#clap-border-reg)" stroke-width="1.5"/>
+        <svg class="clapper" viewBox="0 0 120 100" aria-hidden="true">
+          <defs>
+            <pattern id="clap-stripes-reg" width="22" height="16" patternUnits="userSpaceOnUse"
+                     patternTransform="skewX(-28)">
+              <rect width="11" height="16" fill="#f5f5f7"/>
+              <rect x="11" width="11" height="16" fill="#ff3b5c"/>
+            </pattern>
+            <linearGradient id="clap-body-reg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a2a3e"/>
+              <stop offset="1" stop-color="#12121e"/>
+            </linearGradient>
+            <linearGradient id="clap-gold-reg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5c518"/>
+              <stop offset="1" stop-color="#ff7a3b"/>
+            </linearGradient>
+          </defs>
 
-        <line x1="14" y1="33" x2="36" y2="33" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="14" y1="40" x2="28" y2="40" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="14" y1="47" x2="24" y2="47" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="10" y="40" width="100" height="52" rx="8"
+                fill="url(#clap-body-reg)" stroke="url(#clap-gold-reg)" stroke-width="2"/>
+          <rect x="10" y="40" width="100" height="14" rx="3" fill="url(#clap-stripes-reg)"
+                stroke="#0b0b14" stroke-width="1.5"/>
+          <rect x="22" y="64" width="44" height="4" rx="2" fill="rgba(255,255,255,.55)"/>
+          <rect x="22" y="73" width="66" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+          <rect x="22" y="81" width="52" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+          <circle cx="94" cy="70" r="11" fill="url(#clap-gold-reg)"/>
+          <polygon points="91,64 91,76 101,70" fill="#0b0b14"/>
 
-        <circle cx="50" cy="42" r="9" fill="rgba(245, 197, 24, 0.15)"/>
-        <polygon points="47,38 47,46 55,42" fill="url(#clap-gold-reg)"/>
+          <g class="arm">
+            <rect x="10" y="24" width="100" height="14" rx="3" fill="url(#clap-stripes-reg)"
+                  stroke="#0b0b14" stroke-width="1.5"/>
+          </g>
+          <circle cx="14" cy="39" r="3.5" fill="#f5c518"/>
+        </svg>
+      </div>
 
-        <rect x="6" y="15" width="60" height="9" rx="1.5" fill="url(#clap-stripes-reg)"/>
-
-        <g class="arm">
-          <rect x="6" y="5" width="60" height="9" rx="1.5" fill="url(#clap-stripes-reg)"/>
-        </g>
-
-        <circle cx="9" cy="14.5" r="2.5" fill="#f5c518"/>
-      </svg>
-
-      <h1 class="brand-title">
-        <span class="word">Ciné<b>Match</b></span>
-      </h1>
-      <div class="brand-line" aria-hidden="true"></div>
+      <h1 class="brand-title"><span class="word">Ciné<b>Match</b></span></h1>
     </div>
 
     <p class="tagline">Créez votre profil et trouvez vos âmes cinéphiles.</p>
@@ -73,7 +73,8 @@
 
       <!-- Avatar photo de profil dans la carte -->
       <div class="avatar-box">
-        <button type="button" class="avatar-btn" [class.has-photo]="!!photo" (click)="takePhoto()" aria-label="Photo de profil">
+        <button type="button" class="avatar-btn" [class.has-photo]="!!photo"
+                (click)="takePhoto()" aria-label="Photo de profil">
           <div class="avatar-ring" aria-hidden="true"></div>
           <div class="avatar-in">
             @if (photo) {
@@ -87,7 +88,8 @@
             }
           </div>
           <div class="avatar-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="white" stroke-width="3" stroke-linecap="round">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="white"
+                 stroke-width="3" stroke-linecap="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
