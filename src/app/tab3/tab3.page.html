@@ -1,69 +1,73 @@
 <ion-content [fullscreen]="true" class="profile-page">
-  <div class="hero">
-    <div class="halo"></div>
+  <div class="page">
 
-    <div class="avatar-wrap">
-      <div class="ring"></div>
-      <div class="avatar">
-        @if (user()?.photo) {
-          <img [src]="user()!.photo" alt="Photo de profil" />
-        } @else {
-          <span>{{ initials() }}</span>
-        }
+    <div class="hero">
+      <div class="halo"></div>
+
+      <div class="avatar-wrap">
+        <div class="ring"></div>
+        <div class="avatar">
+          @if (user()?.photo) {
+            <img [src]="user()!.photo" alt="Photo de profil" />
+          } @else {
+            <span>{{ initials() }}</span>
+          }
+        </div>
       </div>
+
+      @if (user(); as u) {
+        <h1 class="name">{{ u.prenom }} <span>{{ u.nom }}</span></h1>
+        <p class="mail">{{ u.email }}</p>
+        @if (u.role === 'admin') {
+          <span class="badge">Administrateur</span>
+        }
+      } @else {
+        <div class="skeleton name-sk"></div>
+        <div class="skeleton mail-sk"></div>
+      }
     </div>
 
     @if (user(); as u) {
-      <h1 class="name">{{ u.prenom }} <span>{{ u.nom }}</span></h1>
-      <p class="mail">{{ u.email }}</p>
-      @if (u.role === 'admin') {
-        <span class="badge">Administrateur</span>
-      }
-    } @else {
-      <div class="skeleton name-sk"></div>
-      <div class="skeleton mail-sk"></div>
+      <div class="stats">
+        <div class="stat">
+          <b>{{ u.favorites.length }}</b>
+          <small>Favoris</small>
+        </div>
+        <div class="stat">
+          <b>—</b>
+          <small>Matchs</small>
+        </div>
+        <div class="stat">
+          <b>{{ u.age }}</b>
+          <small>Ans</small>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="row">
+          <span>Adresse e-mail</span>
+          <b>{{ u.email }}</b>
+        </div>
+        <div class="row">
+          <span>Statut du compte</span>
+          <b class="ok"><i class="dot"></i>{{ u.active ? 'Actif' : 'Désactivé' }}</b>
+        </div>
+        <div class="row">
+          <span>Rôle</span>
+          <b>{{ u.role === 'admin' ? 'Administrateur' : 'Membre' }}</b>
+        </div>
+      </section>
     }
+
+    <button class="logout" type="button" (click)="logout()" [disabled]="loggingOut()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <polyline points="16 17 21 12 16 7" />
+        <line x1="21" y1="12" x2="9" y2="12" />
+      </svg>
+      {{ loggingOut() ? 'Déconnexion…' : 'Se déconnecter' }}
+    </button>
+
   </div>
-
-  @if (user(); as u) {
-    <div class="stats">
-      <div class="stat">
-        <b>{{ u.favorites.length }}</b>
-        <small>Favoris</small>
-      </div>
-      <div class="stat">
-        <b>—</b>
-        <small>Matchs</small>
-      </div>
-      <div class="stat">
-        <b>{{ u.age }}</b>
-        <small>Ans</small>
-      </div>
-    </div>
-
-    <section class="panel">
-      <div class="row">
-        <span>Adresse e-mail</span>
-        <b>{{ u.email }}</b>
-      </div>
-      <div class="row">
-        <span>Statut du compte</span>
-        <b class="ok">{{ u.active ? 'Actif' : 'Désactivé' }}</b>
-      </div>
-      <div class="row">
-        <span>Rôle</span>
-        <b>{{ u.role === 'admin' ? 'Administrateur' : 'Membre' }}</b>
-      </div>
-    </section>
-  }
-
-  <button class="logout" type="button" (click)="logout()" [disabled]="loggingOut()">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-      <polyline points="16 17 21 12 16 7" />
-      <line x1="21" y1="12" x2="9" y2="12" />
-    </svg>
-    {{ loggingOut() ? 'Déconnexion…' : 'Se déconnecter' }}
-  </button>
 </ion-content>

@@ -1,460 +1,292 @@
-$bg-dark: #0b0b14;
 $red: #ff3b5c;
 $orange: #ff7a3b;
 $gold: #f5c518;
-$text: #f0f0f0;
-$muted: rgba(240, 240, 240, 0.55);
-$card-bg: rgba(255, 255, 255, 0.06);
-$card-border: rgba(255, 255, 255, 0.1);
 
-.profile-content {
-  --background: #{$bg-dark};
-  --padding-start: 16px;
-  --padding-end: 16px;
+ion-content.profile-page {
+  --background: #0b0b14;
+  --padding-start: 18px;
+  --padding-end: 18px;
   --padding-top: 0;
-  --padding-bottom: 110px;
+  --padding-bottom: 120px;
 }
 
-.profile-wrap {
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: .7;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.page {
   position: relative;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   max-width: 480px;
   margin: 0 auto;
-  padding-top: max(env(safe-area-inset-top), 32px);
-  padding-bottom: calc(100px + env(safe-area-inset-bottom));
-  box-sizing: border-box;
 }
 
-// ─── Halo lumineux ─────────────────────────────────────────
-.halo {
-  position: absolute;
-  top: 40px;
-  left: 50%;
-  width: 340px;
-  height: 340px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba($red, 0.35) 0%, rgba($orange, 0.12) 45%, transparent 70%);
-  filter: blur(36px);
-  pointer-events: none;
-  animation: pulse-halo 4s ease-in-out infinite alternate;
-}
-
-// ─── Héros Profil ──────────────────────────────────────────
-.hero-section {
+// ─── En-tête ───
+.hero {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 24px;
-  width: 100%;
-  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  padding: max(env(safe-area-inset-top), 40px) 0 22px;
 }
 
-.avatar-box {
-  position: relative;
-  width: 116px;
-  height: 116px;
+.halo {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
+  background: radial-gradient(circle, rgba($red, .35), rgba($gold, .1) 50%, transparent 70%);
+  filter: blur(40px);
+  animation: pulse 5s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.avatar-ring {
+.avatar-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  animation: fade-up .6s ease both;
+}
+
+.ring {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, $gold, $red, $orange, $gold);
+  background: conic-gradient($gold, $red, $orange, $gold);
   animation: spin 7s linear infinite;
 }
 
-.avatar-in {
+.avatar {
   position: absolute;
-  inset: 3.5px;
+  inset: 4px;
   border-radius: 50%;
-  background: #141422;
   overflow: hidden;
+  background: #14141f;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  span {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: $gold;
+  }
 }
 
-.avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.initials {
-  font-size: 2.2rem;
+.name {
+  position: relative;
+  margin: 18px 0 2px;
+  font-size: 1.7rem;
   font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.5px;
-}
+  color: #f0f0f0;
+  animation: fade-up .6s .1s ease both;
 
-.user-name {
-  margin: 0 0 4px;
-  font-size: 1.65rem;
-  font-weight: 800;
-  color: $text;
-  letter-spacing: -0.02em;
-
-  .gradient-name {
-    background: linear-gradient(90deg, $orange, $red, $gold);
+  span {
+    background: linear-gradient(90deg, $red, $gold);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 }
 
-.user-email {
-  margin: 0 0 10px;
-  font-size: 0.88rem;
-  color: $muted;
-}
-
-.admin-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba($gold, 0.15);
-  border: 1px solid rgba($gold, 0.4);
-  color: $gold;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-// ─── Grille des Statistiques ───────────────────────────────
-.stats-grid {
+.mail {
   position: relative;
-  z-index: 1;
+  margin: 0;
+  color: rgba(240, 240, 240, .6);
+  font-size: .9rem;
+  animation: fade-up .6s .18s ease both;
+}
+
+.badge {
+  position: relative;
+  margin-top: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $gold, $orange);
+  color: #000;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.skeleton {
+  position: relative;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #1b1b2b 25%, #262638 50%, #1b1b2b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.name-sk {
+  width: 180px;
+  height: 26px;
+  margin-top: 18px;
+}
+
+.mail-sk {
+  width: 130px;
+  height: 14px;
+  margin-top: 10px;
+}
+
+// ─── Statistiques ───
+.stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  width: 100%;
-  margin-bottom: 20px;
-  animation: fade-up 0.55s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  margin-bottom: 16px;
+  animation: fade-up .6s .25s ease both;
 }
 
-.stat-card {
-  background: $card-bg;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid $card-border;
-  border-radius: 20px;
+.stat {
   padding: 16px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 
-  .stat-val {
-    font-size: 1.55rem;
+  b {
+    display: block;
+    font-size: 1.5rem;
     font-weight: 800;
-    color: $text;
-    line-height: 1.1;
+    color: $gold;
   }
 
-  .stat-lbl {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: $muted;
+  small {
+    color: rgba(240, 240, 240, .6);
+    font-size: .72rem;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-top: 4px;
+    letter-spacing: .06em;
   }
 }
 
-// ─── Panneau d'informations ────────────────────────────────
-.info-card {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  background: $card-bg;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid $card-border;
-  border-radius: 22px;
-  padding: 16px 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  margin-bottom: 24px;
-  box-sizing: border-box;
-  animation: fade-up 0.55s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+// ─── Informations ───
+.panel {
+  margin-bottom: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  overflow: hidden;
+  animation: fade-up .6s .32s ease both;
 
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
-  font-size: 0.88rem;
-
-  .info-lbl {
-    color: $muted;
-    font-weight: 500;
-  }
-
-  .info-val {
-    color: $text;
-    font-weight: 600;
-  }
-
-  .status-val {
-    display: inline-flex;
+  .row {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 7px;
+    gap: 12px;
+    padding: 15px 18px;
+    font-size: .9rem;
+
+    &+.row {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    span {
+      color: rgba(240, 240, 240, .6);
+    }
+
+    b {
+      color: #f0f0f0;
+      font-weight: 600;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .ok {
+      color: #4ade80;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #ff4757;
-
-      &.active {
-        background: #2ed573;
-        box-shadow: 0 0 8px #2ed573;
-      }
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
     }
   }
-
-  .role-val {
-    color: $gold;
-  }
 }
 
-.info-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-// ─── Bouton de déconnexion ─────────────────────────────────
-.logout-btn {
-  position: relative;
-  z-index: 1;
-  width: 100%;
+// ─── Déconnexion ───
+.logout {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 16px;
-  border-radius: 18px;
-  background: rgba($red, 0.08);
-  border: 1.5px solid rgba($red, 0.45);
-  color: #ff6b81;
-  font-size: 0.98rem;
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid rgba($red, .5);
+  background: rgba($red, .08);
+  color: #ff6b86;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 16px rgba($red, 0.15);
-  animation: fade-up 0.55s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform .12s, background .2s, color .2s;
+  animation: fade-up .6s .4s ease both;
 
   &:hover:not(:disabled) {
     background: linear-gradient(135deg, $red, $orange);
-    color: #ffffff;
-    border-color: transparent;
-    box-shadow: 0 6px 22px rgba($red, 0.45);
-    transform: translateY(-2px);
+    color: #fff;
   }
 
-  &:active:not(:disabled) {
-    transform: scale(0.98);
+  &:active {
+    transform: scale(.97);
   }
 
   &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+    opacity: .6;
   }
 }
 
-// ─── Squelettes de chargement ──────────────────────────────
-.sk-avatar {
-  width: 116px;
-  height: 116px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  margin-bottom: 16px;
-  animation: shimmer-sk 1.5s infinite;
-}
-
-.sk-line {
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  animation: shimmer-sk 1.5s infinite;
-
-  &.sk-name {
-    width: 180px;
-    height: 24px;
-    margin-bottom: 8px;
-  }
-
-  &.sk-email {
-    width: 220px;
-    height: 16px;
-  }
-}
-
-.sk-card {
-  height: 80px;
-  animation: shimmer-sk 1.5s infinite;
-}
-
-.sk-info {
-  height: 140px;
-}
-
-// ─── Keyframes ─────────────────────────────────────────────
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pulse-halo {
-  0% {
-    transform: translateX(-50%) scale(0.9);
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateX(-50%) scale(1.15);
-    opacity: 0.85;
-  }
-}
-
-@keyframes shimmer-sk {
-  0%, 100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-// ─── Accessibilité (mouvements réduits) ─────────────────────
 @media (prefers-reduced-motion: reduce) {
-  .hero-section,
-  .stats-grid,
-  .info-card,
-  .logout-btn,
+
+  .ring,
   .halo,
-  .avatar-ring {
+  .skeleton {
     animation: none !important;
-  }
-
-  .halo {
-    transform: translateX(-50%) scale(1);
-    opacity: 0.6;
-  }
-}
-
-
-.sk-line {
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  animation: shimmer-sk 1.5s infinite;
-
-  &.sk-name {
-    width: 180px;
-    height: 24px;
-    margin-bottom: 8px;
-  }
-
-  &.sk-email {
-    width: 220px;
-    height: 16px;
-  }
-}
-
-.sk-card {
-  height: 80px;
-  animation: shimmer-sk 1.5s infinite;
-}
-
-.sk-info {
-  height: 140px;
-}
-
-// ─── Keyframes ─────────────────────────────────────────────
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pulse-halo {
-  0% {
-    transform: translateX(-50%) scale(0.9);
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateX(-50%) scale(1.15);
-    opacity: 0.85;
-  }
-}
-
-@keyframes shimmer-sk {
-  0%, 100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-// ─── Accessibilité (mouvements réduits) ─────────────────────
-@media (prefers-reduced-motion: reduce) {
-  .hero-section,
-  .stats-grid,
-  .info-card,
-  .logout-btn,
-  .halo,
-  .avatar-ring {
-    animation: none !important;
-  }
-
-  .halo {
-    transform: translateX(-50%) scale(1);
-    opacity: 0.6;
   }
 }
