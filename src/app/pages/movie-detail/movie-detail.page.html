@@ -21,6 +21,9 @@
 
     <div class="body">
       <h1>{{ m.title }}</h1>
+      <button type="button" class="fav-btn" [class.on]="fav.isFavorite(m.id)" (click)="fav.toggle(m.id)">
+  {{ fav.isFavorite(m.id) ? '♥ Dans ma playlist' : '♡ Ajouter à ma playlist' }}
+</button>
       <p class="meta">
         @if (m.year) { <span>{{ m.year }}</span> }
         @if (m.director) { <span>Réalisé par {{ m.director }}</span> }

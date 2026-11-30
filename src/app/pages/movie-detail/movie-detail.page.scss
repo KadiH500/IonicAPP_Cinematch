@@ -136,3 +136,22 @@ h2 {
         animation: none !important;
     }
 }
+
+.fav-btn {
+    margin: 8px 0 6px;
+    padding: 11px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 59, 92, .6);
+    background: rgba(255, 59, 92, .1);
+    color: #ff6b86;
+    font-size: .95rem;
+    font-weight: 700;
+    font-family: inherit;
+
+    &.on {
+        background: linear-gradient(135deg, #ff3b5c, #ff7a3b);
+        color: #fff;
+        border-color: transparent;
+    }
+}
