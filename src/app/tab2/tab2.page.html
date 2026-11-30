@@ -1,15 +1,25 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 2 </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="playlist-page">
+  <header class="head">
+    <h1>Ma <span>playlist</span></h1>
+    <p>{{ list().length }} film{{ list().length > 1 ? 's' : '' }} favori{{ list().length > 1 ? 's' : '' }}</p>
+  </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  @if (loading()) {
+    <div class="grid">
+      @for (s of skeletons; track s) { <div class="sk skeleton"></div> }
+    </div>
+  } @else if (list().length === 0) {
+    <div class="empty">
+      <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+      </svg>
+      <h2>Votre playlist est vide</h2>
+      <p>Appuyez sur le cœur d'une affiche pour l'ajouter ici.</p>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (m of list(); track m.id) { <app-movie-card [movie]="m" /> }
+    </div>
+  }
 </ion-content>

@@ -1,0 +1,87 @@
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+ion-content.playlist-page {
+    --background: #0b0b14;
+    --padding-bottom: 120px;
+}
+
+.head {
+    padding: max(env(safe-area-inset-top), 36px) 18px 8px;
+
+    h1 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #f0f0f0;
+    }
+
+    h1 span {
+        background: linear-gradient(90deg, #ff3b5c, #f5c518);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    p {
+        margin: 4px 0 0;
+        color: rgba(240, 240, 240, .55);
+        font-size: .88rem;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 18px 12px;
+    padding: 14px 18px;
+
+    >* {
+        width: auto;
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #1b1b2b 25%, #262638 50%, #1b1b2b 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+.sk {
+    aspect-ratio: 2/3;
+    border-radius: 14px;
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 70px 30px;
+    color: rgba(240, 240, 240, .5);
+
+    svg {
+        color: #ff3b5c;
+        opacity: .8;
+    }
+
+    h2 {
+        margin: 16px 0 6px;
+        font-size: 1.15rem;
+        color: #f0f0f0;
+    }
+
+    p {
+        margin: 0;
+        font-size: .9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none !important;
+    }
+}
