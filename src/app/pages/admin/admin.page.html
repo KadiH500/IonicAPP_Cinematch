@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true" class="admin-page">
+  <div class="wrap">
+    <button class="back" type="button" (click)="back()">‹ Profil</button>
+    <h1>Espace <span>administrateur</span></h1>
+
+    <div class="tabs">
+      <button type="button" [class.on]="tab() === 'users'" (click)="tab.set('users'); msg.set('')">Utilisateurs</button>
+      <button type="button" [class.on]="tab() === 'film'" (click)="tab.set('film'); msg.set('')">Ajouter un film</button>
+    </div>
+
+    @if (msg()) { <p class="msg">{{ msg() }}</p> }
+
+    @if (tab() === 'users') {
+      @if (loading()) {
+        <p class="muted">Chargement…</p>
+      } @else {
+        <ul class="list">
+          @for (u of users(); track u.uid) {
+            <li>
+              @if (u.photo) { <img [src]="u.photo" alt="" /> } @else {
+                <span class="ini">{{ u.prenom[0] }}{{ u.nom[0] }}</span>
+              }
+              <div class="who">
+                <b>{{ u.prenom }} {{ u.nom }}</b>
+                <small>{{ u.email }} · {{ u.role === 'admin' ? 'Admin' : 'Membre' }}</small>
+              </div>
+              <button type="button" class="sw" [class.off]="!u.active"
+                      [disabled]="u.uid === me" (click)="toggle(u)">
+                {{ u.active ? 'Actif' : 'Désactivé' }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    } @else {
+      <form class="form" (ngSubmit)="addFilm()">
+        <label>Titre<input name="title" [(ngModel)]="title" /></label>
+        <label>Année<input name="year" type="number" [(ngModel)]="year" /></label>
+        <label>Genres (séparés par des virgules)<input name="genres" [(ngModel)]="genres" placeholder="Action, Drame" /></label>
+        <label>Acteurs (séparés par des virgules)<input name="actors" [(ngModel)]="actors" /></label>
+        <label>Réalisateur<input name="director" [(ngModel)]="director" /></label>
+        <label>URL de l'affiche<input name="poster" [(ngModel)]="posterUrl" /></label>
+        <label>Résumé<textarea name="overview" rows="3" [(ngModel)]="overview"></textarea></label>
+        <button type="submit" class="cta" [disabled]="!validFilm">Ajouter le film</button>
+      </form>
+    }
+  </div>
+</ion-content>
