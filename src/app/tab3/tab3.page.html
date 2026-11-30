@@ -59,6 +59,13 @@
       </section>
     }
 
+@if (user()?.role === 'admin') {
+  <button class="import" type="button" (click)="importMovies()" [disabled]="importing()">
+    Importer des films depuis TMDB
+  </button>
+  @if (importMsg()) { <p class="imp-msg">{{ importMsg() }}</p> }
+}
+
     <button class="logout" type="button" (click)="logout()" [disabled]="loggingOut()">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
