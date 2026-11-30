@@ -18,3 +18,13 @@ export const guestGuard: CanActivateFn = async () => {
     await fb.auth.authStateReady();
     return fb.auth.currentUser ? router.createUrlTree(['/tabs/tab1']) : true;
 };
+/** Réserve une route aux administrateurs. */
+export const adminGuard: CanActivateFn = async () => {
+    const fb = inject(FirebaseService);
+    const router = inject(Router);
+    await fb.auth.authStateReady();
+    const uid = fb.auth.currentUser?.uid;
+    if (!uid) return router.createUrlTree(['/login']);
+    const snap = await getDoc(doc(fb.db, 'users', uid));
+    return snap.data()?.['role'] === 'admin' ? true : router.createUrlTree(['/tabs/tab1']);
+};
