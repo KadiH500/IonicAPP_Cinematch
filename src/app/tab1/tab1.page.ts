@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 
 import { TmdbService } from '../core/services/tmdb.service';
+import { FavoriteService } from '../core/services/favorite.service';
 import { MovieCardComponent } from '../shared/movie-card/movie-card.component';
 import type { Movie } from '../core/models/movie.model';
 
@@ -13,6 +14,7 @@ import type { Movie } from '../core/models/movie.model';
 })
 export class Tab1Page {
   private tmdb = inject(TmdbService);
+  private favs = inject(FavoriteService);
 
   featured = signal<{ movie: Movie; backdropUrl?: string } | null>(null);
   popular = signal<Movie[]>([]);
@@ -31,6 +33,7 @@ export class Tab1Page {
   private loaded = false;
 
   async ionViewWillEnter() {
+    this.favs.load().catch((e) => console.error('Favoris :', e));
     if (this.loaded) return;
     try {
       const [f, p, t] = await Promise.all([
