@@ -1,0 +1,132 @@
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+ion-content.home-page {
+    --background: #0b0b14;
+    --padding-bottom: 120px;
+}
+
+.hero {
+    position: relative;
+    height: min(62vh, 440px);
+    background-size: cover;
+    background-position: center top;
+    display: flex;
+    align-items: flex-end;
+    animation: fade-up .5s ease both;
+}
+
+.shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #0b0b14 4%, rgba(11, 11, 20, .55) 45%, rgba(11, 11, 20, .2));
+}
+
+.hero-in {
+    position: relative;
+    padding: 0 18px 22px;
+    max-width: 640px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ff3b5c, #ff7a3b);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-weight: 800;
+    color: #f0f0f0;
+}
+
+.hero-in p {
+    margin: 0;
+    font-size: .88rem;
+    color: rgba(240, 240, 240, .75);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sec {
+    margin: 22px 18px 12px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f0f0f0;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+    padding: 0 18px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    >* {
+        scroll-snap-align: start;
+    }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #1b1b2b 25%, #262638 50%, #1b1b2b 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+.sk-card {
+    flex: 0 0 132px;
+    aspect-ratio: 2/3;
+    border-radius: 14px;
+}
+
+.err {
+    margin: 40px 18px;
+    text-align: center;
+    color: #ff8a9d;
+}
+
+.credit {
+    margin: 28px 18px 0;
+    text-align: center;
+    font-size: .7rem;
+    color: rgba(240, 240, 240, .4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skeleton,
+    .hero {
+        animation: none !important;
+    }
+}

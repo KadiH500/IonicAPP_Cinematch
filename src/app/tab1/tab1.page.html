@@ -1,15 +1,36 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 1 </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="home-page">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  @if (loading()) {
+    <div class="hero skeleton"></div>
+    <h2 class="sec">Populaires</h2>
+    <div class="row">
+      @for (s of skeletons; track s) { <div class="sk-card skeleton"></div> }
+    </div>
+  } @else if (error()) {
+    <p class="err">{{ error() }}</p>
+  } @else {
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    @if (featured(); as f) {
+      <section class="hero" [style.background-image]="'url(' + (f.backdropUrl ?? f.movie.posterUrl) + ')'">
+        <div class="shade"></div>
+        <div class="hero-in">
+          <span class="tag">À la une</span>
+          <h1>{{ f.movie.title }}</h1>
+          <p>{{ f.movie.overview }}</p>
+        </div>
+      </section>
+    }
+
+    <h2 class="sec">Populaires</h2>
+    <div class="row">
+      @for (m of popular(); track m.id) { <app-movie-card [movie]="m" /> }
+    </div>
+
+    <h2 class="sec">Les mieux notés</h2>
+    <div class="row">
+      @for (m of topRated(); track m.id) { <app-movie-card [movie]="m" /> }
+    </div>
+
+    <p class="credit">Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.</p>
+  }
 </ion-content>
