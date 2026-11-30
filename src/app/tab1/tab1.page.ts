@@ -21,6 +21,13 @@ export class Tab1Page {
   error = signal('');
   skeletons = [1, 2, 3, 4, 5, 6];
 
+  // Recherche
+  query = signal('');
+  results = signal<Movie[]>([]);
+  searching = signal(false);
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  private searchId = 0;
+
   private loaded = false;
 
   async ionViewWillEnter() {
@@ -40,6 +47,40 @@ export class Tab1Page {
       this.error.set('Impossible de charger les films. Vérifiez votre connexion.');
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  onInput(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+    this.query.set(value);
+    clearTimeout(this.timer);
+
+    if (value.trim().length < 2) {
+      this.results.set([]);
+      this.searching.set(false);
+      return;
+    }
+    this.searching.set(true);
+    this.timer = setTimeout(() => this.runSearch(value.trim()), 400);
+  }
+
+  clear() {
+    clearTimeout(this.timer);
+    this.query.set('');
+    this.results.set([]);
+    this.searching.set(false);
+  }
+
+  private async runSearch(q: string) {
+    const id = ++this.searchId;
+    try {
+      const res = await this.tmdb.search(q);
+      if (id === this.searchId) this.results.set(res);
+    } catch (e) {
+      console.error('Recherche :', e);
+      if (id === this.searchId) this.results.set([]);
+    } finally {
+      if (id === this.searchId) this.searching.set(false);
     }
   }
 }
