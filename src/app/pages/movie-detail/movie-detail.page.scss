@@ -1,0 +1,138 @@
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+ion-content.detail-page {
+    --background: #0b0b14;
+    --padding-bottom: 40px;
+}
+
+.back {
+    position: fixed;
+    top: max(env(safe-area-inset-top), 14px);
+    left: 14px;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .15);
+    background: rgba(11, 11, 20, .6);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.poster {
+    position: relative;
+    height: min(60vh, 460px);
+    background-size: cover;
+    background-position: center top;
+}
+
+.shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #0b0b14 3%, rgba(11, 11, 20, .3) 60%, rgba(11, 11, 20, .1));
+}
+
+.body {
+    position: relative;
+    margin-top: -60px;
+    padding: 0 18px;
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-weight: 800;
+    color: #f0f0f0;
+}
+
+h2 {
+    margin: 22px 0 8px;
+    font-size: 1.05rem;
+    color: #f5c518;
+}
+
+.meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    color: rgba(240, 240, 240, .6);
+    font-size: .88rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 59, 92, .18);
+    border: 1px solid rgba(255, 59, 92, .5);
+}
+
+.over {
+    margin: 0;
+    line-height: 1.55;
+    color: rgba(240, 240, 240, .82);
+    font-size: .92rem;
+}
+
+.cast {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cast span {
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: .8rem;
+    color: #f0f0f0;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #1b1b2b 25%, #262638 50%, #1b1b2b 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+.line {
+    height: 24px;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+.short {
+    width: 50%;
+}
+
+.err {
+    margin: 80px 18px;
+    text-align: center;
+    color: #ff8a9d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none !important;
+    }
+}
