@@ -1,10 +1,12 @@
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import type { Movie } from '../../core/models/movie.model';
 
 @Component({
     selector: 'app-movie-card',
+    imports: [RouterLink],
     template: `
-    <article class="card">
+    <article class="card" [routerLink]="['/movie', movie().id]">
       @if (movie().posterUrl) {
         <img [src]="movie().posterUrl" [alt]="movie().title" loading="lazy" />
       } @else {
