@@ -59,12 +59,15 @@
       </section>
     }
 
-@if (user()?.role === 'admin') {
-  <button class="import" type="button" (click)="importMovies()" [disabled]="importing()">
-    Importer des films depuis TMDB
-  </button>
-  @if (importMsg()) { <p class="imp-msg">{{ importMsg() }}</p> }
-}
+    @if (user()?.role === 'admin') {
+      <a class="import" routerLink="/admin" style="display:block;text-align:center;text-decoration:none">
+        Espace administrateur
+      </a>
+      <button class="import" type="button" (click)="importMovies()" [disabled]="importing()">
+        Importer des films depuis TMDB
+      </button>
+      @if (importMsg()) { <p class="imp-msg">{{ importMsg() }}</p> }
+    }
 
     <button class="logout" type="button" (click)="logout()" [disabled]="loggingOut()">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
