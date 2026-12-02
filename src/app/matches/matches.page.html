@@ -1,0 +1,60 @@
+<ion-content [fullscreen]="true" class="matches-page">
+  <header class="head">
+    <h1>Mes <span>matchs</span></h1>
+    <p>Utilisateurs aux goûts compatibles à plus de {{ threshold }} %</p>
+    <label class="toggle">
+      <input type="checkbox" [checked]="showAll()" (change)="showAll.set(!showAll())" />
+      Afficher aussi les moins compatibles
+    </label>
+  </header>
+
+  @if (loading()) {
+    <div class="list">
+      @for (s of skeletons; track s) { <div class="sk skeleton"></div> }
+    </div>
+  } @else if (error()) {
+    <p class="empty">{{ error() }}</p>
+  } @else if (visible().length === 0) {
+    <div class="empty">
+      <h2>Aucun match pour l'instant</h2>
+      <p>Ajoutez plus de films à votre playlist : la compatibilité se calcule sur vos films, genres, acteurs, années et réalisateurs.</p>
+    </div>
+  } @else {
+    <div class="list">
+      @for (e of visible(); track e.user.uid) {
+        <article class="card">
+          <div class="top">
+            <div class="avatar">
+              @if (e.user.photo) { <img [src]="e.user.photo" alt="" /> }
+              @else { <span>{{ e.user.prenom[0] }}{{ e.user.nom[0] }}</span> }
+            </div>
+            <div class="who">
+              <b>{{ e.user.prenom }} {{ e.user.nom }}</b>
+              <small>{{ e.user.age }} ans · {{ e.commonTitles.length }} film{{ e.commonTitles.length > 1 ? 's' : '' }} en commun</small>
+            </div>
+            <div class="gauge" [class.low]="e.score <= threshold">
+              <svg viewBox="0 0 64 64">
+                <circle class="track" cx="32" cy="32" r="26" />
+                <circle class="prog" cx="32" cy="32" r="26"
+                        [attr.stroke-dashoffset]="163.4 * (1 - e.score / 100)" />
+              </svg>
+              <span>{{ e.score }}%</span>
+            </div>
+          </div>
+
+          <div class="bars">
+            <div><i>Films</i><u><s [style.width.%]="e.breakdown.films"></s></u></div>
+            <div><i>Genres</i><u><s [style.width.%]="e.breakdown.genres"></s></u></div>
+            <div><i>Acteurs</i><u><s [style.width.%]="e.breakdown.actors"></s></u></div>
+            <div><i>Années</i><u><s [style.width.%]="e.breakdown.years"></s></u></div>
+            <div><i>Réalisateurs</i><u><s [style.width.%]="e.breakdown.directors"></s></u></div>
+          </div>
+
+          @if (e.commonTitles.length) {
+            <p class="common">{{ e.commonTitles.slice(0, 4).join(' · ') }}</p>
+          }
+        </article>
+      }
+    </div>
+  }
+</ion-content>
