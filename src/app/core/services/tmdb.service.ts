@@ -87,4 +87,25 @@ export class TmdbService {
         const m = d.results.find((x) => x.backdrop_path) ?? d.results[0];
         return m ? { movie: this.light(m), backdropUrl: backdrop(m.backdrop_path) } : null;
     }
+
+    /** Clé YouTube de la bande-annonce officielle (ou undefined). */
+    async trailerKey(id: number): Promise<string | undefined> {
+        const fetchVideos = async (lang?: string) => {
+            const params: Record<string, string> = lang ? { include_video_language: lang } : {};
+            const d = await this.get<{
+                results: { key: string; site: string; type: string; official?: boolean }[];
+            }>(`/movie/${id}/videos`, params);
+            const yt = d.results.filter((v) => v.site === 'YouTube');
+            return (
+                yt.find((v) => v.type === 'Trailer' && v.official)?.key ??
+                yt.find((v) => v.type === 'Trailer')?.key ??
+                yt.find((v) => v.type === 'Teaser')?.key
+            );
+        };
+        try {
+            return (await fetchVideos('fr,en,null')) ?? (await fetchVideos());
+        } catch {
+            return undefined;
+        }
+    }
 }
