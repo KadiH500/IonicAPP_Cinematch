@@ -7,38 +7,51 @@
   </button>
 
   @if (loading()) {
-    <div class="poster skeleton"></div>
-    <div class="body">
-      <div class="skeleton line"></div>
-      <div class="skeleton line short"></div>
+    <div class="layout">
+      <div class="cover skeleton"></div>
+      <div class="body">
+        <div class="skeleton line"></div>
+        <div class="skeleton line short"></div>
+      </div>
     </div>
   } @else if (error()) {
     <p class="err">{{ error() }}</p>
   } @else if (movie(); as m) {
-    <div class="poster" [style.background-image]="'url(' + m.posterUrl + ')'">
-      <div class="shade"></div>
-    </div>
+    @if (m.posterUrl) {
+      <div class="blur" [style.background-image]="'url(' + m.posterUrl + ')'"></div>
+    }
+    <div class="veil"></div>
 
-    <div class="body">
-      <h1>{{ m.title }}</h1>
-      <button type="button" class="fav-btn" [class.on]="fav.isFavorite(m.id)" (click)="fav.toggle(m.id)">
-  {{ fav.isFavorite(m.id) ? '♥ Dans ma playlist' : '♡ Ajouter à ma playlist' }}
-</button>
-      <p class="meta">
-        @if (m.year) { <span>{{ m.year }}</span> }
-        @if (m.director) { <span>Réalisé par {{ m.director }}</span> }
-      </p>
-
-      <div class="chips">
-        @for (g of m.genres; track g) { <span class="chip">{{ g }}</span> }
+    <div class="layout">
+      <div class="cover">
+        @if (m.posterUrl) {
+          <img [src]="m.posterUrl" [alt]="m.title" />
+        } @else {
+          <div class="noimg">{{ m.title }}</div>
+        }
       </div>
 
-      <h2>Résumé</h2>
-      <p class="over">{{ m.overview || 'Aucun résumé disponible.' }}</p>
+      <div class="body">
+        <h1>{{ m.title }}</h1>
+        <button type="button" class="fav-btn" [class.on]="fav.isFavorite(m.id)" (click)="fav.toggle(m.id)">
+          {{ fav.isFavorite(m.id) ? '♥ Dans ma playlist' : '♡ Ajouter à ma playlist' }}
+        </button>
+        <p class="meta">
+          @if (m.year) { <span>{{ m.year }}</span> }
+          @if (m.director) { <span>Réalisé par {{ m.director }}</span> }
+        </p>
 
-      <h2>Distribution</h2>
-      <div class="cast">
-        @for (a of m.actors; track a) { <span>{{ a }}</span> }
+        <div class="chips">
+          @for (g of m.genres; track g) { <span class="chip">{{ g }}</span> }
+        </div>
+
+        <h2>Résumé</h2>
+        <p class="over">{{ m.overview || 'Aucun résumé disponible.' }}</p>
+
+        <h2>Distribution</h2>
+        <div class="cast">
+          @for (a of m.actors; track a) { <span>{{ a }}</span> }
+        </div>
       </div>
     </div>
   }
