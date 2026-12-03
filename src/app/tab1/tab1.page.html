@@ -30,7 +30,7 @@
   } @else if (loading()) {
     <div class="hero skeleton"></div>
     <h2 class="sec">Populaires</h2>
-    <div class="row">
+    <div class="skrow">
       @for (s of skeletons; track s) { <div class="sk-card skeleton"></div> }
     </div>
   } @else if (error()) {
@@ -39,24 +39,39 @@
 
     @if (featured(); as f) {
       <section class="hero" [style.background-image]="'url(' + (f.backdropUrl ?? f.movie.posterUrl) + ')'">
+        @if (trailer(); as key) {
+          <div class="video">
+            <iframe [src]="trailerUrl(key, muted())" title="Bande-annonce"
+                    allow="autoplay; encrypted-media" tabindex="-1" loading="lazy"></iframe>
+          </div>
+        }
         <div class="shade"></div>
         <div class="hero-in">
           <span class="tag">À la une</span>
           <h1>{{ f.movie.title }}</h1>
           <p>{{ f.movie.overview }}</p>
+          <div class="actions">
+            <a class="play" [routerLink]="['/movie', f.movie.id]">Voir la fiche</a>
+            @if (trailer()) {
+              <button type="button" class="snd" (click)="toggleSound()"
+                      [attr.aria-label]="muted() ? 'Activer le son' : 'Couper le son'">
+                {{ muted() ? 'Son coupé' : 'Son activé' }}
+              </button>
+            }
+          </div>
         </div>
       </section>
     }
 
     <h2 class="sec">Populaires</h2>
-    <div class="row">
+    <app-carousel>
       @for (m of popular(); track m.id) { <app-movie-card [movie]="m" /> }
-    </div>
+    </app-carousel>
 
     <h2 class="sec">Les mieux notés</h2>
-    <div class="row">
+    <app-carousel>
       @for (m of topRated(); track m.id) { <app-movie-card [movie]="m" /> }
-    </div>
+    </app-carousel>
 
     <p class="credit">Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.</p>
   }
