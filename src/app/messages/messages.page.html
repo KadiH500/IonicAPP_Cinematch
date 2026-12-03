@@ -1,0 +1,33 @@
+<ion-content [fullscreen]="true" class="messages-page">
+  <header class="head">
+    <h1>Mes <span>messages</span></h1>
+  </header>
+
+  @if (loading()) {
+    <p class="muted">Chargement…</p>
+  } @else if (items().length === 0) {
+    <div class="empty">
+      <h2>Aucune conversation</h2>
+      <p>Allez dans l'onglet Matchs pour écrire à quelqu'un qui partage vos goûts.</p>
+      <a routerLink="/tabs/matches">Voir mes matchs</a>
+    </div>
+  } @else {
+    <ul class="list">
+      @for (it of items(); track it.conv.id) {
+        @if (it.other; as o) {
+          <li>
+            <a [routerLink]="['/chat', o.uid]">
+              <div class="av">
+                @if (o.photo) { <img [src]="o.photo" alt="" /> } @else { <span>{{ o.prenom[0] }}{{ o.nom[0] }}</span> }
+              </div>
+              <div class="txt">
+                <b>{{ o.prenom }} {{ o.nom }}</b>
+                <small>{{ it.mine ? 'Vous : ' : '' }}{{ it.conv.lastText }}</small>
+              </div>
+            </a>
+          </li>
+        }
+      }
+    </ul>
+  }
+</ion-content>
