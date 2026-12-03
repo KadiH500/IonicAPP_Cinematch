@@ -20,6 +20,10 @@ export const routes: Routes = [
         loadComponent: () => import('../matches/matches.page').then((m) => m.MatchesPage),
       },
       {
+        path: 'messages',
+        loadComponent: () => import('../messages/messages.page').then((m) => m.MessagesPage),
+      },
+      {
         path: 'tab3',
         loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
       },
