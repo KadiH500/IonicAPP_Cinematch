@@ -7,6 +7,7 @@ import { AuthService } from '../core/services/auth.service';
 import { FirebaseService } from '../core/services/firebase.service';
 import { MovieService } from '../core/services/movie.service';
 import { MatchingService } from '../core/services/matching.service';
+import { NotificationService } from '../core/services/notification.service';
 import { THRESHOLD } from '../core/matching/matching';
 import type { AppUser } from '../core/models/user.model';
 
@@ -22,6 +23,7 @@ export class Tab3Page {
   private router = inject(Router);
   private movies = inject(MovieService);
   private matching = inject(MatchingService);
+  private notif = inject(NotificationService);
 
   user = signal<AppUser | null>(null);
   loggingOut = signal(false);
@@ -82,6 +84,7 @@ export class Tab3Page {
   async logout() {
     this.loggingOut.set(true);
     try {
+      this.notif.stop();
       await this.auth.logout();
       this.user.set(null);
       this.matchCount.set(null);
