@@ -50,6 +50,9 @@
             <div><i>Réalisateurs</i><u><s [style.width.%]="e.breakdown.directors"></s></u></div>
           </div>
 
+
+          <a class="msg" [routerLink]="['/chat', e.user.uid]">Envoyer un message</a>
+
           @if (e.commonTitles.length) {
             <p class="common">{{ e.commonTitles.slice(0, 4).join(' · ') }}</p>
           }
