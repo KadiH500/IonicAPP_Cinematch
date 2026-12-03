@@ -43,8 +43,7 @@ service cloud.firestore {
         && request.resource.data.participants == resource.data.participants;
 
       match /messages/{mid} {
-        allow read: if signedIn()
-          && request.auth.uid in get(/databases/$(database)/documents/conversations/$(cid)).data.participants;
+                allow read: if signedIn() && request.auth.uid in cid.split('_');
 
         allow create: if signedIn()
           && request.resource.data.from == request.auth.uid
