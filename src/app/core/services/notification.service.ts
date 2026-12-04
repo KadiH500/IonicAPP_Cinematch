@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { ChatService } from './chat.service';
 import { FirebaseService } from './firebase.service';
@@ -19,18 +20,27 @@ export class NotificationService {
     activeChat: string | null = null;
 
     private unsub?: () => void;
+    private watching = '';
     private known = new Map<string, number>();
     private first = true;
     private timer?: ReturnType<typeof setTimeout>;
 
-    async start() {
-        if (this.unsub) return;
-        await this.fb.auth.authStateReady();
+    constructor() {
+        // Redémarre l'écoute à chaque connexion / changement de compte, l'arrête à la déconnexion
+        onAuthStateChanged(this.fb.auth, (user) => {
+            if (user) this.start();
+            else this.stop();
+        });
+    }
+
+    start() {
         const me = this.chat.me;
         if (!me) return;
+        if (this.unsub && this.watching === me) return;
+        this.stop();
 
+        this.watching = me;
         this.first = true;
-        this.known.clear();
         if ('Notification' in window && Notification.permission === 'default') {
             Notification.requestPermission().catch(() => undefined);
         }
@@ -40,13 +50,13 @@ export class NotificationService {
             for (const c of list) {
                 const other = c.participants.find((p) => p !== me) ?? '';
                 const fromOther = c.lastFrom !== me;
+                const open = other === this.activeChat;
 
-                if (fromOther && other === this.activeChat) this.write(c.id, c.lastAt);
-
-                if (fromOther && c.lastAt > this.read(c.id) && other !== this.activeChat) unread++;
+                if (fromOther && open) this.write(c.id, c.lastAt);
+                if (fromOther && !open && c.lastAt > this.read(c.id)) unread++;
 
                 const prev = this.known.get(c.id) ?? 0;
-                if (!this.first && fromOther && c.lastAt > prev && other !== this.activeChat) {
+                if (!this.first && fromOther && !open && c.lastAt > prev) {
                     this.notify(other, c.lastText);
                 }
                 this.known.set(c.id, c.lastAt);
@@ -59,6 +69,7 @@ export class NotificationService {
     stop() {
         this.unsub?.();
         this.unsub = undefined;
+        this.watching = '';
         this.known.clear();
         this.unreadCount.set(0);
         this.banner.set(null);
