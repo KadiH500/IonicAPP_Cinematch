@@ -6,6 +6,8 @@ import { doc, getDoc } from 'firebase/firestore';
 import { AuthService } from '../core/services/auth.service';
 import { FirebaseService } from '../core/services/firebase.service';
 import { MovieService } from '../core/services/movie.service';
+import { MatchingService } from '../core/services/matching.service';
+import { THRESHOLD } from '../core/matching/matching';
 import type { AppUser } from '../core/models/user.model';
 
 @Component({
@@ -19,11 +21,13 @@ export class Tab3Page {
   private firebase = inject(FirebaseService);
   private router = inject(Router);
   private movies = inject(MovieService);
+  private matching = inject(MatchingService);
 
   user = signal<AppUser | null>(null);
   loggingOut = signal(false);
   importing = signal(false);
   importMsg = signal('');
+  matchCount = signal<number | null>(null);
 
   initials = computed(() => {
     const u = this.user();
@@ -40,6 +44,7 @@ export class Tab3Page {
     const uid = this.firebase.auth.currentUser?.uid;
     if (!uid) {
       this.user.set(null);
+      this.matchCount.set(null);
       return;
     }
     try {
@@ -48,6 +53,14 @@ export class Tab3Page {
     } catch (e) {
       console.error('Profil :', e);
     }
+
+    this.matching
+      .compute()
+      .then((list) => this.matchCount.set(list.filter((e) => e.score > THRESHOLD).length))
+      .catch((e) => {
+        console.error('Matchs :', e);
+        this.matchCount.set(null);
+      });
   }
 
   async importMovies() {
@@ -71,6 +84,7 @@ export class Tab3Page {
     try {
       await this.auth.logout();
       this.user.set(null);
+      this.matchCount.set(null);
       await this.router.navigateByUrl('/login');
     } finally {
       this.loggingOut.set(false);

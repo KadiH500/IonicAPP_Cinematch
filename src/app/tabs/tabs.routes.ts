@@ -16,6 +16,10 @@ export const routes: Routes = [
         loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
       },
       {
+        path: 'matches',
+        loadComponent: () => import('../matches/matches.page').then((m) => m.MatchesPage),
+      },
+      {
         path: 'tab3',
         loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
       },
