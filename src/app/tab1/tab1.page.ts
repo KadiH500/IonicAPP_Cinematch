@@ -1,20 +1,24 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
 import { IonContent } from '@ionic/angular';
 
 import { TmdbService } from '../core/services/tmdb.service';
 import { FavoriteService } from '../core/services/favorite.service';
 import { MovieCardComponent } from '../shared/movie-card/movie-card.component';
+import { CarouselComponent } from '../shared/carousel/carousel.component';
 import type { Movie } from '../core/models/movie.model';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonContent, MovieCardComponent],
+  imports: [IonContent, RouterLink, MovieCardComponent, CarouselComponent],
 })
 export class Tab1Page {
   private tmdb = inject(TmdbService);
   private favs = inject(FavoriteService);
+  private sanitizer = inject(DomSanitizer);
 
   featured = signal<{ movie: Movie; backdropUrl?: string } | null>(null);
   popular = signal<Movie[]>([]);
@@ -22,6 +26,9 @@ export class Tab1Page {
   loading = signal(true);
   error = signal('');
   skeletons = [1, 2, 3, 4, 5, 6];
+
+  trailer = signal<string | undefined>(undefined);
+  muted = signal(true);
 
   // Recherche
   query = signal('');
@@ -42,6 +49,7 @@ export class Tab1Page {
         this.tmdb.topRated(),
       ]);
       this.featured.set(f);
+      if (f) this.tmdb.trailerKey(f.movie.id).then((k) => this.trailer.set(k));
       this.popular.set(p);
       this.topRated.set(t);
       this.loaded = true;
@@ -51,6 +59,17 @@ export class Tab1Page {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  toggleSound() {
+    this.muted.update((m) => !m);
+  }
+
+  trailerUrl(key: string, muted: boolean): SafeResourceUrl {
+    const url =
+      `https://www.youtube-nocookie.com/embed/${key}?autoplay=1&mute=${muted ? 1 : 0}` +
+      `&loop=1&playlist=${key}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 
   onInput(event: Event) {

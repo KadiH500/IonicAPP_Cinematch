@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FavoriteService } from '../../core/services/favorite.service';
 import type { Movie } from '../../core/models/movie.model';
@@ -9,10 +9,16 @@ import type { Movie } from '../../core/models/movie.model';
   template: `
     <article class="card">
       <a [routerLink]="['/movie', movie().id]" class="link">
-        @if (movie().posterUrl) {
-          <img [src]="movie().posterUrl" [alt]="movie().title" loading="lazy" />
+        @if (showImage()) {
+          <img [src]="src()" [alt]="movie().title" decoding="async" (error)="onError()" />
         } @else {
-          <div class="noimg">{{ movie().title }}</div>
+          <div class="noimg" [style.--h]="hue()">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+                 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" /><path d="M10 8l6 4-6 4z" />
+            </svg>
+            <span>{{ movie().title }}</span>
+          </div>
         }
       </a>
       <button type="button" class="heart" [class.on]="fav.isFavorite(movie().id)"
@@ -41,8 +47,13 @@ import type { Movie } from '../../core/models/movie.model';
       box-shadow: 0 10px 24px rgba(0,0,0,.45);
     }
     .noimg {
-      display: flex; align-items: center; justify-content: center;
-      padding: 10px; text-align: center; font-size: .8rem; color: #f5c518;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px; text-align: center; font-size: .78rem; font-weight: 700; color: #fff;
+      background: linear-gradient(160deg, hsl(var(--h) 70% 38%), hsl(calc(var(--h) + 40) 60% 14%));
+    }
+    .noimg svg { opacity: .85; }
+    .noimg span {
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
     }
     .heart {
       position: absolute; top: 8px; right: 8px; width: 34px; height: 34px;
@@ -63,4 +74,21 @@ import type { Movie } from '../../core/models/movie.model';
 export class MovieCardComponent {
   fav = inject(FavoriteService);
   movie = input.required<Movie>();
+
+  private attempt = signal(0); // 0 = première tentative, 1 = nouvel essai, 2 = abandon
+
+  showImage = computed(() => !!this.movie().posterUrl && this.attempt() < 2);
+
+  /** Au second essai, on force un rechargement avec un paramètre différent. */
+  src = computed(() => {
+    const url = this.movie().posterUrl ?? '';
+    return this.attempt() === 1 ? `${url}?retry=1` : url;
+  });
+
+  /** Teinte stable déduite de l'identifiant du film. */
+  hue = computed(() => (this.movie().id * 47) % 360);
+
+  onError() {
+    this.attempt.update((n) => n + 1);
+  }
 }
