@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { doc, getDoc } from 'firebase/firestore';
 
@@ -12,7 +12,7 @@ import type { AppUser } from '../core/models/user.model';
   selector: 'app-tab3',
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss'],
-  imports: [IonContent],
+  imports: [IonContent, RouterLink],
 })
 export class Tab3Page {
   private auth = inject(AuthService);
