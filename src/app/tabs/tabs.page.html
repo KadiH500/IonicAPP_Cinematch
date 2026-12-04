@@ -31,12 +31,15 @@
       <span class="lbl">Matchs</span>
     </ion-tab-button>
 
-    <ion-tab-button tab="messages">
+       <ion-tab-button tab="messages">
       <span class="ico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
+        @if (notif.unreadCount() > 0) {
+          <i class="badge">{{ notif.unreadCount() }}</i>
+        }
       </span>
       <span class="lbl">Messages</span>
     </ion-tab-button>
@@ -52,3 +55,10 @@
     </ion-tab-button>
   </ion-tab-bar>
 </ion-tabs>
+
+@if (notif.banner(); as b) {
+  <button type="button" class="banner" (click)="openBanner()">
+    <b>{{ b.name }}</b>
+    <span>{{ b.text }}</span>
+  </button>
+}

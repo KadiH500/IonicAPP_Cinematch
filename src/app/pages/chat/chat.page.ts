@@ -8,6 +8,7 @@ import { FirebaseService } from '../../core/services/firebase.service';
 import { FavoriteService } from '../../core/services/favorite.service';
 import { MovieService } from '../../core/services/movie.service';
 import { TmdbService } from '../../core/services/tmdb.service';
+import { NotificationService } from '../../core/services/notification.service';
 import type { AppUser } from '../../core/models/user.model';
 import type { ChatMessage } from '../../core/models/chat.model';
 import type { Movie } from '../../core/models/movie.model';
@@ -26,6 +27,7 @@ export class ChatPage {
     private favs = inject(FavoriteService);
     private movies = inject(MovieService);
     private tmdb = inject(TmdbService);
+    private notif = inject(NotificationService);
     private content = viewChild(IonContent);
 
     uid = '';
@@ -49,6 +51,8 @@ export class ChatPage {
         await this.fb.auth.authStateReady();
         this.me = this.chat.me;
         this.uid = this.route.snapshot.paramMap.get('uid') ?? '';
+        this.notif.activeChat = this.uid;
+        this.notif.markSeen(this.uid);
 
         try {
             const snap = await getDoc(doc(this.fb.db, 'users', this.uid));
@@ -60,6 +64,7 @@ export class ChatPage {
         this.unsub?.();
         this.unsub = this.chat.watchMessages(this.uid, (m) => {
             this.messages.set(m);
+            this.notif.markSeen(this.uid);
             setTimeout(() => this.content()?.scrollToBottom(200), 60);
         });
     }
@@ -67,6 +72,7 @@ export class ChatPage {
     ionViewWillLeave() {
         this.unsub?.();
         this.unsub = undefined;
+        this.notif.activeChat = null;
     }
 
     onType(e: Event) {
