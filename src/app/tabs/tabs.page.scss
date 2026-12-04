@@ -65,18 +65,21 @@ ion-tab-button {
 
   .badge {
     position: absolute;
-    top: -4px;
-    right: 2px;
-    min-width: 16px;
-    height: 16px;
+    top: -3px;
+    left: calc(50% + 3px);
+    right: auto;
+    min-width: 17px;
+    height: 17px;
     padding: 0 4px;
-    border-radius: 8px;
+    box-sizing: border-box;
+    border-radius: 9px;
     background: #f5c518;
     color: #000;
+    border: 2px solid #141420;
     font-style: normal;
-    font-size: .62rem;
+    font-size: .6rem;
     font-weight: 800;
-    line-height: 16px;
+    line-height: 13px;
     text-align: center;
   }
 
