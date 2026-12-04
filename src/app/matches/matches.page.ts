@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
 import { MatchingService, type MatchEntry } from '../core/services/matching.service';
@@ -8,7 +9,7 @@ import { THRESHOLD } from '../core/matching/matching';
   selector: 'app-matches',
   templateUrl: 'matches.page.html',
   styleUrls: ['matches.page.scss'],
-  imports: [IonContent],
+  imports: [IonContent, RouterLink],
 })
 export class MatchesPage {
   private matching = inject(MatchingService);

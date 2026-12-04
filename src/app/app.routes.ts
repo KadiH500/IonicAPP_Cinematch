@@ -24,6 +24,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/admin/admin.page').then((m) => m.AdminPage),
   },
   {
+    path: 'chat/:uid',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/chat/chat.page').then((m) => m.ChatPage),
+  },
+  {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full',

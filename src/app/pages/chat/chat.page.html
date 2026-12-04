@@ -1,0 +1,74 @@
+<ion-content class="chat-page" [fullscreen]="true">
+  <header class="bar">
+    <button type="button" class="b" (click)="back()" aria-label="Retour">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    @if (other(); as o) {
+      <div class="av">
+        @if (o.photo) { <img [src]="o.photo" alt="" /> } @else { <span>{{ o.prenom[0] }}{{ o.nom[0] }}</span> }
+      </div>
+      <b>{{ o.prenom }} {{ o.nom }}</b>
+    }
+  </header>
+
+  <div class="list">
+    @if (messages().length === 0) {
+      <p class="empty">Aucun message. Dites bonjour ou envoyez un film !</p>
+    }
+    @for (m of messages(); track m.id) {
+      <div class="row" [class.mine]="m.from === me">
+        <div class="bubble">
+          @if (m.movie; as mv) {
+            <a class="film" [routerLink]="['/movie', mv.id]">
+              @if (mv.posterUrl) { <img [src]="mv.posterUrl" [alt]="mv.title" /> }
+              <span><b>{{ mv.title }}</b>@if (mv.year) { <small>{{ mv.year }}</small> }</span>
+            </a>
+          }
+          @if (m.text) { <p>{{ m.text }}</p> }
+        </div>
+      </div>
+    }
+  </div>
+</ion-content>
+
+<ion-footer class="foot">
+  <form class="compose" (submit)="$event.preventDefault(); send()">
+    <button type="button" class="film-btn" (click)="openPicker()" aria-label="Envoyer un film">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3" /><path d="M10 8l6 4-6 4z" />
+      </svg>
+    </button>
+    <input type="text" placeholder="Votre message…" maxlength="1000" autocomplete="off"
+           [value]="text()" (input)="onType($event)" />
+    <button type="submit" class="send" [disabled]="!canSend()" aria-label="Envoyer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
+      </svg>
+    </button>
+  </form>
+</ion-footer>
+
+@if (picker()) {
+  <div class="overlay" (click)="closePicker()"></div>
+  <section class="sheet">
+    <div class="grab"></div>
+    <h3>Envoyer un film</h3>
+    <input type="search" placeholder="Rechercher un film (sinon vos favoris)"
+           [value]="pickQuery()" (input)="onPickInput($event)" />
+    <div class="picks">
+      @for (m of pickList(); track m.id) {
+        <button type="button" class="pick" (click)="shareMovie(m)">
+          @if (m.posterUrl) { <img [src]="m.posterUrl" [alt]="m.title" /> } @else { <div class="ph"></div> }
+          <span>{{ m.title }}</span>
+        </button>
+      } @empty {
+        <p class="empty">Aucun film. Ajoutez des favoris ou lancez une recherche.</p>
+      }
+    </div>
+  </section>
+}
