@@ -5,6 +5,7 @@ import { doc, getDoc } from 'firebase/firestore';
 
 import { AuthService } from '../core/services/auth.service';
 import { FirebaseService } from '../core/services/firebase.service';
+import { MovieService } from '../core/services/movie.service';
 import type { AppUser } from '../core/models/user.model';
 
 @Component({
@@ -17,9 +18,12 @@ export class Tab3Page {
   private auth = inject(AuthService);
   private firebase = inject(FirebaseService);
   private router = inject(Router);
+  private movies = inject(MovieService);
 
   user = signal<AppUser | null>(null);
   loggingOut = signal(false);
+  importing = signal(false);
+  importMsg = signal('');
 
   initials = computed(() => {
     const u = this.user();
@@ -43,6 +47,22 @@ export class Tab3Page {
       this.user.set(snap.exists() ? (snap.data() as AppUser) : null);
     } catch (e) {
       console.error('Profil :', e);
+    }
+  }
+
+  async importMovies() {
+    this.importing.set(true);
+    this.importMsg.set('Import en cours…');
+    try {
+      const n = await this.movies.importFromTmdb(2, (d, t) =>
+        this.importMsg.set(`Import : ${d}/${t}`),
+      );
+      this.importMsg.set(`${n} films importés.`);
+    } catch (e) {
+      console.error('Import :', e);
+      this.importMsg.set("Échec de l'import (voir la console).");
+    } finally {
+      this.importing.set(false);
     }
   }
 

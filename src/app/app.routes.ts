@@ -13,6 +13,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/register/register.page').then((m) => m.RegisterPage),
   },
   {
+    path: 'movie/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/movie-detail/movie-detail.page').then((m) => m.MovieDetailPage),
+  },
+  {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full',

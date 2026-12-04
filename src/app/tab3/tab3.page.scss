@@ -290,3 +290,28 @@ ion-content.profile-page {
     animation: none !important;
   }
 }
+
+.import {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba($gold, .5);
+  background: rgba($gold, .08);
+  color: $gold;
+  font-size: .95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: .6;
+  }
+}
+
+.imp-msg {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: .85rem;
+  color: rgba(240, 240, 240, .7);
+}
