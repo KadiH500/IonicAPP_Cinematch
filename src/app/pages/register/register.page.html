@@ -1,0 +1,125 @@
+<ion-content class="auth-page" (mousemove)="onMove($event)">
+
+  <div class="bg" aria-hidden="true">
+    <div class="posters">
+      @for (c of cols; track c) {
+        <div class="col"
+             [style.--speed]="speeds[c] + 's'"
+             [class.rev]="c % 2 === 1"
+             [class.far]="c === 0 || c === 4">
+          <div class="strip">
+            @for (h of posters; track $index) {
+              <div class="poster"
+                   [style.--h]="h"
+                   [style.--r]="'\'' + ratings[$index % ratings.length] + '\''"></div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    <div class="glow"></div>
+  </div>
+
+  <div class="veil" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <!-- Logo : monogramme C -->
+    <div class="brand">
+      <svg class="mono" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="mono-g-reg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff3b5c"/>
+            <stop offset="100%" stop-color="#ff7a3b"/>
+          </linearGradient>
+        </defs>
+        <path d="M76 24 A38 38 0 1 0 76 76" fill="none" stroke="url(#mono-g-reg)" stroke-width="18" stroke-linecap="round"/>
+      </svg>
+      <h1 class="brand-title"><span class="word">Ciné<b>Match</b></span></h1>
+    </div>
+
+    <p class="tagline">Créez votre profil et trouvez vos âmes cinéphiles.</p>
+
+    <form class="card" (ngSubmit)="submit()">
+
+      <!-- Avatar photo de profil dans la carte -->
+      <div class="avatar-box">
+        <button type="button" class="avatar-btn" [class.has-photo]="!!photo"
+                (click)="takePhoto()" aria-label="Photo de profil">
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <div class="avatar-in">
+            @if (photo) {
+              <img [src]="photo" alt="Photo de profil" />
+            } @else {
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            }
+          </div>
+          <div class="avatar-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="white"
+                 stroke-width="3" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+        </button>
+        <p class="avatar-hint">
+          {{ photo ? 'Reprendre la photo' : 'Ajouter une photo de profil' }}
+        </p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="reg-prenom">Prénom</label>
+          <input id="reg-prenom" name="prenom" type="text" autocomplete="given-name"
+                 placeholder="Khadija" [(ngModel)]="prenom" />
+        </div>
+        <div class="field">
+          <label for="reg-nom">Nom</label>
+          <input id="reg-nom" name="nom" type="text" autocomplete="family-name"
+                 placeholder="Hassanine" [(ngModel)]="nom" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reg-age">Âge</label>
+        <input id="reg-age" name="age" type="number" min="13" max="120"
+               inputmode="numeric" placeholder="25" [(ngModel)]="age" />
+      </div>
+
+      <div class="field">
+        <label for="reg-email">Adresse e-mail</label>
+        <input id="reg-email" name="email" type="email" autocomplete="email"
+               placeholder="vous@exemple.com" [(ngModel)]="email" />
+      </div>
+
+      <div class="field">
+        <label for="reg-password">Mot de passe</label>
+        <input id="reg-password" name="password" type="password" autocomplete="new-password"
+               placeholder="6 caractères minimum" [(ngModel)]="password" />
+      </div>
+
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+
+      <ion-button class="cta" type="submit" expand="block" [disabled]="loading || !valid">
+        @if (loading) {
+          <ion-spinner name="dots"></ion-spinner>
+        } @else {
+          Créer mon compte
+        }
+      </ion-button>
+
+      <p class="alt">
+        Déjà inscrit ?&nbsp;
+        <a routerLink="/login">Se connecter</a>
+      </p>
+
+    </form>
+  </div>
+
+</ion-content>

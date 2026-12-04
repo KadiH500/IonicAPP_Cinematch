@@ -1,1 +1,78 @@
+ion-tab-bar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  width: calc(100% - 28px);
+  max-width: 520px;
+  margin: 0 auto calc(10px + env(safe-area-inset-bottom));
+  height: 66px;
+  bottom: 0;
+  border-radius: 24px;
+  background: rgba(20, 20, 32, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  contain: none;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 8px;
+  z-index: 1000;
+}
 
+ion-tab-button {
+  background: transparent;
+  --color: rgba(240, 240, 240, 0.5);
+  --color-selected: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+span.ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 30px;
+  border-radius: 15px;
+  color: rgba(240, 240, 240, 0.55);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  svg {
+    display: block;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+ion-tab-button.tab-selected span.ico {
+  background: linear-gradient(135deg, #ff3b5c, #ff7a3b);
+  box-shadow: 0 4px 16px rgba(255, 59, 92, 0.45);
+  transform: translateY(-2px);
+  color: #ffffff;
+
+  svg {
+    transform: scale(1.05);
+  }
+}
+
+span.lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(240, 240, 240, 0.55);
+  transition: color 0.2s, transform 0.2s;
+}
+
+ion-tab-button.tab-selected span.lbl {
+  color: #ffffff;
+  font-weight: 700;
+}

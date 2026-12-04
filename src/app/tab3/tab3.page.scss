@@ -1,0 +1,292 @@
+$red: #ff3b5c;
+$orange: #ff7a3b;
+$gold: #f5c518;
+
+ion-content.profile-page {
+  --background: #0b0b14;
+  --padding-start: 18px;
+  --padding-end: 18px;
+  --padding-top: 0;
+  --padding-bottom: 120px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: .7;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.page {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+// ─── En-tête ───
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: max(env(safe-area-inset-top), 40px) 0 22px;
+}
+
+.halo {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($red, .35), rgba($gold, .1) 50%, transparent 70%);
+  filter: blur(40px);
+  animation: pulse 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  animation: fade-up .6s ease both;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient($gold, $red, $orange, $gold);
+  animation: spin 7s linear infinite;
+}
+
+.avatar {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #14141f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  span {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: $gold;
+  }
+}
+
+.name {
+  position: relative;
+  margin: 18px 0 2px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #f0f0f0;
+  animation: fade-up .6s .1s ease both;
+
+  span {
+    background: linear-gradient(90deg, $red, $gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.mail {
+  position: relative;
+  margin: 0;
+  color: rgba(240, 240, 240, .6);
+  font-size: .9rem;
+  animation: fade-up .6s .18s ease both;
+}
+
+.badge {
+  position: relative;
+  margin-top: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $gold, $orange);
+  color: #000;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.skeleton {
+  position: relative;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #1b1b2b 25%, #262638 50%, #1b1b2b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.name-sk {
+  width: 180px;
+  height: 26px;
+  margin-top: 18px;
+}
+
+.mail-sk {
+  width: 130px;
+  height: 14px;
+  margin-top: 10px;
+}
+
+// ─── Statistiques ───
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+  animation: fade-up .6s .25s ease both;
+}
+
+.stat {
+  padding: 16px 8px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  b {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: $gold;
+  }
+
+  small {
+    color: rgba(240, 240, 240, .6);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+}
+
+// ─── Informations ───
+.panel {
+  margin-bottom: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  overflow: hidden;
+  animation: fade-up .6s .32s ease both;
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    font-size: .9rem;
+
+    &+.row {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    span {
+      color: rgba(240, 240, 240, .6);
+    }
+
+    b {
+      color: #f0f0f0;
+      font-weight: 600;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .ok {
+      color: #4ade80;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+  }
+}
+
+// ─── Déconnexion ───
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid rgba($red, .5);
+  background: rgba($red, .08);
+  color: #ff6b86;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .12s, background .2s, color .2s;
+  animation: fade-up .6s .4s ease both;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, $red, $orange);
+    color: #fff;
+  }
+
+  &:active {
+    transform: scale(.97);
+  }
+
+  &:disabled {
+    opacity: .6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ring,
+  .halo,
+  .skeleton {
+    animation: none !important;
+  }
+}
